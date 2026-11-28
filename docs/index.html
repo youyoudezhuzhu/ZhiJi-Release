@@ -21,32 +21,29 @@ pre{white-space:pre-wrap;color:#6f6a61;font-size:13px;margin:0}
 <h1>织记 · 自然</h1>
 <p>本地优先的手作记录应用 · Android 8.0+</p>
 <div class="card">
-<p><strong>最新版本 1.2.1d2（versionCode 42）</strong></p>
+<p><strong>最新版本 1.2.1d3（versionCode 43）</strong></p>
 <a class="btn" href="dl/latest.apk">下载最新 APK（28.2 MB）</a>
 <p>下载后请覆盖安装，数据会保留；升级前建议先在 App 内做完整备份。</p>
 </div>
 <div class="card">
-<p>SHA-256：<code>a8bdf1325e206965d81614f5502ae0c0fba414b336b2ce78b017917263f6468b</code></p>
+<p>SHA-256：<code>c07fad054c8578f687afcd932f07db74cb94c808fad6fd7661b079c19a50126c</code></p>
 <p>签名证书：<code>32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e</code></p>
-<p>构建提交：<code>d16092b228599c9de4028906387b40a7416d8735</code></p>
-<p>发布时间：2026-11-28T06:34:56Z</p>
+<p>构建提交：<code>f0bd1880e56aa2810e17870f623fae00d5a15340</code></p>
+<p>发布时间：2026-11-28T08:09:55Z</p>
 </div>
 <div class="card">
 <p><strong>更新说明</strong></p>
-<pre>## 织记 v1.2.1d2
+<pre>## 织记 v1.2.1d3
 
 本次更新：
 
-- 应用全新独立上架，包名调整为 com.zhiji.yz，与旧版本并存安装。
-- 接入织记 Plus 权益与支付宝时长包购买。
-- 重做 Plus 页面购买体验。
+- 修复 Plus 套餐换档被拦截的问题。未付款时可在月付与年付之间自由切换，
+  不再提示「上一笔购买仍待确认」。
+- 同一套餐在 30 分钟内重试仍复用原请求号，避免重复下单；
+  换档时生成新请求号，服务端开收银台前会再核对账号是否已有到账权益。
+- 补充开发交接文档，记录包名切换决策与已知问题。
 
-迁移说明：
-
-- 新包名为独立应用，旧版本数据不会自动迁移；请在旧版本中创建完整备份，再在新版本中恢复。
-- 备份文件格式与旧版本兼容，可直接恢复。
-
-如遇问题，请通过应用内“问题反馈”提交。</pre>
+如遇问题，请通过应用内「问题反馈」提交。</pre>
 </div>
 <p class="foot">更新清单：<a href="dl/stable.json">dl/stable.json</a> · 历史版本见 <a href="https://github.com/youyoudezhuzhu/ZhiJi-Release/releases">GitHub Releases</a></p>
 <p class="foot">所有文件通过 HTTPS 分发；App 下载后会校验 SHA-256 与 APK 签名。</p>
