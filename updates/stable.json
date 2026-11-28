@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "stable",
-  "version_name": "1.2.1d3",
-  "version_code": 43,
-  "apk_url": "https://youyoudezhuzhu.github.io/ZhiJi-Release/dl/latest.apk?v=43",
-  "apk_url_alt": "https://github.com/youyoudezhuzhu/ZhiJi-Release/releases/download/v1.2.1d3/ZhiJi-v1.2.1d3-original-signed.apk",
-  "sha256": "c07fad054c8578f687afcd932f07db74cb94c808fad6fd7661b079c19a50126c",
+  "version_name": "1.2.1d4",
+  "version_code": 44,
+  "apk_url": "https://youyoudezhuzhu.github.io/ZhiJi-Release/dl/latest.apk?v=44",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/ZhiJi-Release/releases/download/v1.2.1d4/ZhiJi-v1.2.1d4-original-signed.apk",
+  "sha256": "01662d9ac6ed9b333a11769b88c6042e4b906ef2681e104d874dde0246266d5f",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "f0bd1880e56aa2810e17870f623fae00d5a15340",
-  "notes": "## 织记 v1.2.1d3\n\n本次更新：\n\n- 修复 Plus 套餐换档被拦截的问题。未付款时可在月付与年付之间自由切换，\n  不再提示「上一笔购买仍待确认」。\n- 同一套餐在 30 分钟内重试仍复用原请求号，避免重复下单；\n  换档时生成新请求号，服务端开收银台前会再核对账号是否已有到账权益。\n- 补充开发交接文档，记录包名切换决策与已知问题。\n\n如遇问题，请通过应用内「问题反馈」提交。",
-  "published_at": "2026-11-28T08:09:55Z"
+  "source_commit": "0c3c1b730cd62449bc5ce31305ae27d94123cd61",
+  "notes": "## 织记 v1.2.1d4\n\n本次更新：\n\n- Plus 页面套餐并排展示价格，套餐卡片尺寸统一，优惠价与划线原价对齐更清楚。\n- 权益说明统一取自 Plus 页面配置，移除旧版重复的套餐说明。\n- 优化到账查询与到期提示：付款后返回前台能更快确认到账，到期前后提示更明确。\n- 修复套餐原价引用导致的编译错误。\n\n如遇问题，请通过应用内「问题反馈」提交。",
+  "published_at": "2026-11-28T16:34:24Z"
 }
