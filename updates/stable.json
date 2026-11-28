@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "stable",
-  "version_name": "1.2.1d1",
-  "version_code": 41,
-  "apk_url": "https://youyoudezhuzhu.github.io/ZhiJi-Release/dl/latest.apk?v=41",
-  "apk_url_alt": "https://github.com/youyoudezhuzhu/ZhiJi-Release/releases/download/v1.2.1d1/ZhiJi-v1.2.1d1-original-signed.apk",
-  "sha256": "33455429a5304c0bd3f62fe6e6872a59b096b44d72a8080a99b481d29c2b87e8",
+  "version_name": "1.2.1d2",
+  "version_code": 42,
+  "apk_url": "https://youyoudezhuzhu.github.io/ZhiJi-Release/dl/latest.apk?v=42",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/ZhiJi-Release/releases/download/v1.2.1d2/ZhiJi-v1.2.1d2-original-signed.apk",
+  "sha256": "a8bdf1325e206965d81614f5502ae0c0fba414b336b2ce78b017917263f6468b",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "22962fcf495c81862f5fc10302037bd834fb7c5f",
-  "notes": "## 织记 v1.2.1d1\n\n本次更新：\n\n- 修复返回父页面时滚动位置和筛选状态丢失的问题。\n- 返回父页时保留原有列表位置与筛选条件。\n- 补充返回父页状态的界面回归检查。\n\n如遇问题，请通过应用内“问题反馈”提交。",
-  "published_at": "2026-11-21T16:15:07Z"
+  "source_commit": "d16092b228599c9de4028906387b40a7416d8735",
+  "notes": "## 织记 v1.2.1d2\n\n本次更新：\n\n- 应用全新独立上架，包名调整为 com.zhiji.yz，与旧版本并存安装。\n- 接入织记 Plus 权益与支付宝时长包购买。\n- 重做 Plus 页面购买体验。\n\n迁移说明：\n\n- 新包名为独立应用，旧版本数据不会自动迁移；请在旧版本中创建完整备份，再在新版本中恢复。\n- 备份文件格式与旧版本兼容，可直接恢复。\n\n如遇问题，请通过应用内“问题反馈”提交。",
+  "published_at": "2026-11-28T06:34:56Z"
 }
