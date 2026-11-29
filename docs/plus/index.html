@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://license.yiling.win; connect-src https://license.yiling.win; img-src https://mobilecodec.alipay.com; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://zhiji.yiling.win/plus/">
+  <title>织记 Plus</title>
+  <style>
+    :root { color-scheme: light; color: #252d24; background: #f4f2ea; font: 16px/1.55 system-ui, sans-serif; --green: #3f6248; --muted: #5f675c; --line: #dfdfd3; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    header, main { max-width: 620px; margin: auto; padding: 0 16px; }
+    header { min-height: 72px; display: flex; align-items: center; gap: 16px; }
+    a { color: var(--green); }
+    h1 { margin: 0; font-size: 1.35rem; }
+    h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    p { margin: 0 0 12px; overflow-wrap: anywhere; }
+    section { background: #fffdf8; border: 1px solid var(--line); border-radius: 20px; margin-bottom: 14px; padding: 18px; }
+    .group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .muted { color: var(--muted); font-size: .88rem; }
+    .badge { background: #e7efe3; color: var(--green); border-radius: 999px; padding: 4px 10px; font-size: .85rem; }
+    button, .action { font: inherit; padding: 8px 14px; min-height: 42px; cursor: pointer; border: 1px solid var(--line); border-radius: 12px; color: var(--green); background: #f0f3ec; }
+    button:disabled { opacity: .55; cursor: default; }
+    a.action { text-decoration: none; display: inline-flex; align-items: center; }
+    .primary { background: var(--green); color: white; border-color: transparent; }
+    :focus-visible { outline: 2px solid #4a7453; outline-offset: 2px; }
+    label { display: grid; gap: 4px; }
+    input:not([type=radio]) { font: inherit; min-height: 42px; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; width: 100%; background: #fff; color: inherit; }
+    form { display: grid; gap: 10px; margin-top: 12px; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr)); gap: 9px; }
+    .plan { cursor: pointer; padding: 11px; border: 1px solid var(--line); border-radius: 13px; overflow-wrap: anywhere; }
+    .plan:has(input:checked) { background: #e9f0e5; border-color: var(--green); }
+    .plan strong { color: var(--green); font-size: 1.15rem; }
+    .plan s { font-size: .8rem; color: var(--muted); }
+    ul { margin: 0; padding-inline-start: 22px; }
+    .notice { margin-bottom: 8px; }
+    .notice[data-error=true] { color: #8a332d; }
+    #checkout-qr { margin: 12px 0 0; }
+    #checkout-qr img { display: block; width: 168px; height: 168px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 6px; }
+  </style>
+  <script src="https://license.yiling.win/plus/client.js" defer></script>
+</head>
+<body>
+<header>
+  <a href="../#plus">织记官网</a>
+  <h1>织记 Plus</h1>
+</header>
+<main>
+  <p id="notice" class="notice muted" role="status" hidden></p>
+  <section id="account">
+    <div class="group"><h2 id="account-name">织记账号</h2><span id="membership" class="badge" hidden></span></div>
+    <p id="account-info" class="muted" hidden></p>
+    <p id="expiry" class="muted" hidden></p>
+    <div id="guest-actions" class="group">
+      <button type="button" data-form="login">登录</button>
+      <button type="button" data-form="register">注册</button>
+      <button type="button" data-form="password">找回密码</button>
+    </div>
+    <div id="account-actions" class="group" hidden>
+      <button id="email-action" type="button" data-form="email">绑定邮箱</button>
+      <button type="button" data-form="password">更改密码</button>
+      <button type="button" id="logout">退出登录</button>
+    </div>
+    <form id="login" data-account-form hidden>
+      <label>账号<input name="identifier" autocomplete="username" required placeholder="用户名 / 已验证邮箱 / 账号 ID"></label>
+      <label>密码<input name="password" type="password" autocomplete="current-password" required></label>
+      <div><button class="primary" type="submit">登录</button></div>
+    </form>
+    <form id="register" data-account-form hidden>
+      <label>用户名<input name="username" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_\-]{3,32}"></label>
+      <label>密码<input name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></label>
+      <label>确认密码<input name="confirm_password" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></label>
+      <label>邮箱<input name="email" type="email" autocomplete="email" required></label>
+      <div><button type="button" data-code="register">发送验证码</button></div>
+      <label>邮箱验证码<input name="code" autocomplete="one-time-code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6"></label>
+      <div><button type="submit" class="primary">验证并注册</button></div>
+    </form>
+    <form id="email" data-account-form hidden>
+      <label>邮箱<input name="email" type="email" autocomplete="email" required></label>
+      <div><button type="button" data-code="bind_email">发送验证码</button></div>
+      <label>邮箱验证码<input name="code" autocomplete="one-time-code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6"></label>
+      <label id="current-password">当前密码<input name="current_password" type="password" autocomplete="current-password"></label>
+      <div><button type="submit" class="primary">确认邮箱</button></div>
+    </form>
+    <form id="password" data-account-form hidden>
+      <label>已验证邮箱<input name="email" type="email" autocomplete="email" required></label>
+      <div><button type="button" data-code="reset_password">发送验证码</button></div>
+      <label>邮箱验证码<input name="code" autocomplete="one-time-code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6"></label>
+      <label>新密码<input name="new_password" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></label>
+      <label>确认新密码<input name="confirm_password" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></label>
+      <div><button type="submit" class="primary">确认更改密码</button></div>
+    </form>
+  </section>
+  <section>
+    <h2 id="benefits-heading">Plus 权益</h2>
+    <ul id="benefits"></ul>
+  </section>
+  <section>
+    <h2 id="plans-heading">选择时长</h2>
+    <div id="plans" class="plans"></div>
+    <p id="purchase-note" class="muted"></p>
+    <div class="group">
+      <button id="purchase" class="primary" type="button" disabled>登录后购买</button>
+      <button id="refresh" type="button" hidden>查询购买状态</button>
+      <a id="checkout-link" class="action primary" rel="noreferrer" hidden>打开支付宝付款</a>
+    </div>
+    <figure id="checkout-qr" hidden>
+      <a id="qr-link" target="_blank" rel="noopener noreferrer">
+        <img id="qr-image" alt="支付宝付款二维码">
+        查看付款二维码
+      </a>
+      <figcaption class="muted">电脑端可用手机支付宝扫码付款。</figcaption>
+    </figure>
+  </section>
+</main>
+</body>
+</html>
