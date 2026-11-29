@@ -22,7 +22,7 @@
 ## 仓库内容
 
 - Release 资产：APK、`SHA256SUMS-<版本>.txt`、`update-manifest.json`
-- Pages 站点文件：`docs/index.html`、`docs/dl/stable.json`、`docs/dl/SHA256SUMS-*.txt`
+- Pages 站点文件：`docs/index.html` 是产品介绍，`docs/downloads/index.html` 是下载页，`docs/dl/` 放更新清单与校验文件
 - 更新清单副本：`updates/stable.json`
 - `docs/dl/latest.apk` 由 Pages artifact 提供，**不进入 git**
 

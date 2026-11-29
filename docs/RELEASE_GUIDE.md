@@ -15,8 +15,8 @@
 | 位置 | 内容 | 谁维护 |
 | --- | --- | --- |
 | GitHub Release | APK、校验文件、更新清单 | 发布者上传 |
-| Pages | 下载首页、`dl/latest.apk` 直链、`dl/stable.json` 清单 | 工作流自动生成 |
-| git | `updates/stable.json`、`docs/dl/stable.json`、`docs/index.html`、`docs/dl/SHA256SUMS-*.txt` | 工作流自动提交 |
+| Pages | 产品介绍首页、下载页、`dl/latest.apk` 直链、`dl/stable.json` 清单 | 工作流自动生成 |
+| git | `updates/stable.json`、`docs/dl/stable.json`、`docs/downloads/index.html`、`docs/dl/SHA256SUMS-*.txt` | 工作流自动提交 |
 
 APK 只存在于 Release 资产和 Pages artifact 中；`docs/dl/latest.apk` 被 `.gitignore` 忽略。
 
@@ -149,14 +149,15 @@ gh api -X PATCH "repos/<owner>/<repo>/releases/$REL_ID" -F draft=false
 1. 解析 Release tag，下载 `update-manifest.json`；
 2. 校验清单字段，读取版本与 SHA-256；
 3. 下载 Release 中的 APK，校验文件名与 SHA-256 是否和清单一致；
-4. 生成 `docs/dl/latest.apk`、`docs/dl/SHA256SUMS-<版本>.txt`、两份 `stable.json`、`docs/index.html`；
+4. 生成 `docs/dl/latest.apk`、`docs/dl/SHA256SUMS-<版本>.txt`、两份 `stable.json`、`docs/downloads/index.html`。官网介绍 `docs/index.html` 独立维护；
 5. 只在 Release 事件下删除除当前 tag 外的旧 Release 和 tag；
 6. 提交很小的元数据文件（**不提交 APK**）；
 7. 上传 `docs/` 为 Pages artifact，由 `actions/deploy-pages` 部署。
 
 发布后：
 
-- 下载页：`https://<owner>.github.io/<repo>/`
+- 官网首页：`https://zhiji.yiling.win/`
+- 下载页：`https://zhiji.yiling.win/downloads/`
 - APK 直链：`https://<owner>.github.io/<repo>/dl/latest.apk`
 - Pages 清单：`https://<owner>.github.io/<repo>/dl/stable.json`
 - raw 清单：`https://raw.githubusercontent.com/<owner>/<repo>/main/updates/stable.json`
@@ -236,7 +237,7 @@ Pages/CDN 刷新可能有几分钟延迟；超过约 10 分钟仍是旧内容，
 - Pages Source 必须是 **GitHub Actions**（不是分支 `/docs`）。
 - `github-pages` 环境需允许 `main` 分支和 `v*` tag，否则 Release 触发的 deploy 会失败。
 - 工作流所需权限：`contents: write`、`pages: write`、`id-token: write`。
-- 不要手工修改 `docs/index.html`、`docs/dl/stable.json`、`updates/stable.json`；它们由工作流按 Release 内容生成。
+- 不要手工修改 `docs/downloads/index.html`、`docs/dl/stable.json`、`updates/stable.json`；它们由工作流按 Release 内容生成。
 - 删除旧 Release 的行为由工作流在 Release 事件中执行，保留策略以当前工作流为准。
 
 ---

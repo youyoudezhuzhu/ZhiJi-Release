@@ -1,7 +1,7 @@
 name: Sync latest APK to GitHub Pages
 
 # APK 只作为 Pages artifact 部署，绝不提交进 git。
-# stable.json 与 index.html 仍需提交（App 通过 raw.githubusercontent 读取清单）。
+# stable.json 与下载页 仍需提交（App 通过 raw.githubusercontent 读取清单）。
 on:
   release:
     types: [published]
@@ -75,7 +75,7 @@ jobs:
           echo "manifest : $SHA256"
           [ "$(sha256sum "$got" | awk '{print $1}')" = "$SHA256" ] || { echo "APK sha mismatch"; exit 1; }
 
-          mkdir -p docs/dl
+          mkdir -p docs/dl docs/downloads
           find docs/dl -maxdepth 1 -type f \( -name 'latest.apk' -o -name 'SHA256SUMS-*.txt' \) -delete
           cp "$got" docs/dl/latest.apk
           printf '%s  %s\n' "$SHA256" "$apk_name" > "docs/dl/SHA256SUMS-${VERSION}.txt"
@@ -85,7 +85,7 @@ jobs:
           cp /tmp/rel/update-manifest.json docs/dl/stable.json
 
           python3 .github/scripts/render_index.py /tmp/rel/update-manifest.json \
-            "$(stat -c%s "$got")" docs/index.html
+            "$(stat -c%s "$got")" docs/downloads/index.html
 
       - name: Delete older releases and tags
         if: github.event_name == 'release'
@@ -111,7 +111,7 @@ jobs:
           git config user.name "ZhiJi Pages Bot"
           git config user.email "pages-bot@zhiji.local"
           # 用 -A 让旧版本校验文件的删除也进入本次提交，避免 docs/dl 里累积历史 SHA256SUMS。
-          git add -A updates docs/dl docs/index.html
+          git add -A updates docs/dl docs/downloads/index.html
           if [ -z "$(git status --porcelain)" ]; then
             echo "already in sync"
             exit 0

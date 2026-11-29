@@ -2,51 +2,734 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>织记 · APK 下载</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ec">
+<meta name="description" content="用织记·自然整理布料、物品和纸样，查看库存余量，记录作品用料。">
+<title>织记·自然 · 手作材料收纳</title>
 <style>
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f2ea;color:#3d3a34;margin:0;padding:32px 20px;line-height:1.7}
-main{max-width:560px;margin:0 auto}
-h1{font-size:22px;margin:0 0 4px}
-p{color:#6f6a61;margin:6px 0}
-.card{background:#fffdf8;border-radius:16px;padding:20px;margin:20px 0;box-shadow:0 2px 10px rgba(80,60,30,.06)}
-a.btn{display:block;text-align:center;background:#6f7f5a;color:#fff;text-decoration:none;border-radius:12px;padding:14px;font-weight:600}
-code{background:#efe9de;border-radius:6px;padding:2px 6px;word-break:break-all;font-size:12px}
-pre{white-space:pre-wrap;color:#6f6a61;font-size:13px;margin:0}
-.foot{color:#a39b8f;font-size:12px}
+:root {
+  color-scheme: light;
+  --paper: #f7f5ec;
+  --ink: #202f25;
+  --pine: #294636;
+  --header: 64px;
+  --screen: calc(100svh - var(--header));
+  --step: max(420px, .92 * var(--screen));
+  --ease: cubic-bezier(.22,.72,.19,1);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: var(--header); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #b26941; outline-offset: 4px; }
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-family: "Songti SC","Noto Serif CJK SC","SimSun",serif; letter-spacing: -.045em; }
+.wrap { width: min(calc(100% - 72px), 1160px); margin-inline: auto; }
+.top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid #24362717; }
+.top .wrap, .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.top .wrap { height: calc(var(--header) - 1px); }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1.18rem; }
+.brand img { width: 36px; border-radius: 10px; }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; border-radius: 50px; padding: 8px 19px; background: var(--pine); color: white; font-weight: 600; white-space: nowrap; }
+.pill:hover { background: #3a5847; }
+.hero { position: relative; isolation: isolate; background: #293b2c; color: white; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset: 0; }
+.hero::after { z-index: -1; background: linear-gradient(100deg,#172619ed,#192718b0 42%,#15201224 84%); }
+.hero .wrap { min-height: var(--screen); display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 6%; padding-block: 42px; }
+.eyebrow { letter-spacing: .11em; font-size: .875rem; font-weight: 700; }
+.hero .eyebrow { color: #eee2bc; }
+h1 { font-size: clamp(3.1rem,7.2vw,6.2rem); font-weight: 650; line-height: 1.12; margin-block: 15px 18px; }
+h1 span { color: #eee0b8; }
+.hero p { max-width: 24em; color: #f7f3e8; font-size: clamp(1rem,1.65vw,1.25rem); }
+.hero .pill { margin-top: 24px; background: #f5edda; color: var(--pine); }
+.hero .pill:hover { background: white; }
+.hero-figure { width: 100%; max-width: 515px; justify-self: end; }
+.stack { display: grid; isolation: isolate; padding: 24px 6% 44px; pointer-events: none; }
+.stack-card { display: block; grid-area: 1/1; width: 83%; margin: auto; border: 2px solid #fff9e9; border-radius: 15px; box-shadow: 0 12px 34px #14201455; transition: transform .55s var(--ease); }
+.stack [data-depth="0"] { z-index: 3; transform: translate3d(10%,22px,0) rotate(-2deg); }
+.stack [data-depth="1"] { z-index: 2; transform: translate3d(-7%,-5px,0) rotate(5deg); }
+.stack [data-depth="2"] { z-index: 1; transform: translate3d(-12%,-15px,0) rotate(-6deg); }
+.hero-figure figcaption { display: flex; justify-content: center; position: relative; z-index: 1; }
+.switch { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 3px; border-radius: 30px; background: var(--switch-bg, #ffffff80); }
+.switch button { padding: 5px 12px; border-radius: 30px; border: 0; min-height: 36px; background: transparent; font-size: .875rem; white-space: nowrap; }
+.switch button[aria-pressed="true"] { background: var(--switch-active, var(--pine)); color: var(--switch-text, white); }
+.hero .switch { --switch-bg: #1e3429e8; --switch-active: #f8efd8; --switch-text: #21372a; }
+
+.stories { position: relative; --dock: 48px; }
+.story { --scene: #e7ebdb; --accent: #3a543b; position: relative; background: var(--scene); }
+.story:has(#folders-title) { --scene: #e0e9e2; --accent: #315b50; }
+.story:has(#works-title) { --scene: #eee1d1; --accent: #784d39; }
+.story:has(#usage-title) { --scene: #283e33; --accent: #dfdfc2; color: #fbf5e7; }
+.story-inner { min-height: var(--screen); display: grid; grid-template-rows: auto minmax(0,1fr); gap: clamp(12px,3svh,32px); width: min(calc(100% - 64px), 1040px); margin: auto; padding: clamp(19px,5svh,54px) 0 24px; }
+.story-copy { text-align: center; }
+.story h2 { font-size: clamp(2.25rem,5.6vw,4.65rem); line-height: 1.15; margin: 5px 0 7px; font-weight: 650; text-wrap: balance; }
+.story .eyebrow { color: var(--accent); }
+.story-copy p { max-width: 35em; margin-inline: auto; font-size: clamp(1rem,1.8vw,1.15rem); }
+.art { align-self: stretch; min-height: 0; width: 100%; display: grid; place-items: center; }
+.shot { width: 100%; height: auto; border-radius: 15px; box-shadow: 0 12px 30px #25332826; }
+
+.fabric-art { grid-template-rows: minmax(0,1fr) auto; gap: clamp(9px,2svh,20px); }
+.fabric-stage { width: min(100%,790px); height: 100%; min-height: min(36svh,300px); position: relative; }
+.cloth { position: absolute; inset: 0 9% 9% 0; border-radius: 23px; overflow: hidden; background: #65785b; box-shadow: 0 14px 30px #20352530; }
+.cloth > .fabric, .reel > [data-frame] { transition: opacity .32s, transform .45s var(--ease); }
+.cloth > .fabric { position: absolute; inset: 0; opacity: 0; transform: scale(1.045); }
+.cloth > .fabric[data-active] { opacity: 1; transform: none; }
+.material-overlay { position: absolute; width: min(69%,490px); right: 0; bottom: 0; border: 2px solid #ffffff99; }
+.sample-switch button { display: flex; align-items: center; gap: 6px; }
+.sample-switch .fabric { width: 19px; height: 19px; flex: none; border-radius: 50%; }
+.folder-art { grid-template-rows: 1fr; }
+.folder-interaction { width: min(100%,580px,50svh); align-self: center; }
+.folder-trigger { position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; border-radius: 15px; }
+.folder-trigger::after { content: "展开"; position: absolute; right: 4%; bottom: 13%; border-radius: 24px; padding: 3px 11px; background: var(--pine); color: white; font-size: .875rem; }
+.folder-trigger[aria-expanded="true"]::after { content: "收起"; }
+.folder-contents { display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(-12px); transition: grid-template-rows .48s var(--ease), opacity .23s, transform .48s var(--ease); }
+.folder-contents[data-open] { grid-template-rows: 1fr; opacity: 1; transform: none; }
+.folder-contents > div { overflow: hidden; }
+.folder-contents img { margin-top: 10px; width: 100%; border-radius: 11px; }
+.control-art { grid-template-rows: minmax(0,1fr) auto; gap: 12px; }
+.reel { width: min(100%, 600px, 65svh); position: relative; display: grid; align-items: center; justify-items: center; }
+.reel > [data-frame] { width: 100%; grid-area: 1/1; opacity: 0; transform: translateX(10px); pointer-events: none; }
+.reel > [data-frame][data-active] { opacity: 1; transform: none; }
+.usage-stage { width: min(100%,790px); display: grid; grid-template-columns: 1.14fr 1fr; gap: 16px; align-items: center; }
+.usage-stage .shot { border: 1px solid #fff9ed33; }
+.usage-stage .reel { width: 100%; }
+.usage-record { display: grid; gap: 10px; }
+.usage-label { font-size: .875rem; color: #eee9d7; margin-bottom: -5px; font-weight: 650; }
+.usage-art .switch { --switch-bg: #fff9ed22; --switch-active: #eee7d1; --switch-text: #233c30; }
+.chapter-nav { display: none; }
+.foot { min-height: 100px; padding-block: 18px; font-size: .875rem; }
+.foot span { color: #536153; }
+.foot a:hover { text-decoration: underline; }
+
+.enhanced .stories::after { content: ""; display: block; height: calc(var(--step) * var(--transitions)); }
+.enhanced .stage { position: sticky; top: var(--header); height: var(--screen); isolation: isolate; overflow: clip; background: #e7ebdb; }
+.enhanced .story { position: absolute; inset: 0; visibility: hidden; }
+.enhanced .story[data-visible] { visibility: visible; }
+.enhanced .story-inner { height: 100%; min-height: 0; padding-bottom: calc(var(--dock) + 10px); }
+.enhanced .chapter-nav { display: flex; gap: 4px; justify-content: center; position: absolute; z-index: 5; bottom: 7px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 18px); padding: 3px 4px; border-radius: 30px; background: #f7f5ec; border: 1px solid #22382a24; box-shadow: 0 3px 10px #162b1d18; color: var(--pine); }
+.chapter-nav a { font-size: .875rem; white-space: nowrap; line-height: 1.25; padding: 7px 11px; border-radius: 40px; }
+.chapter-nav a[aria-current="step"] { background: var(--pine); color: white; }
+.story-stop { position: absolute; top: calc(var(--step) * var(--index)); width: 1px; height: 1px; pointer-events: none; }
+
+@media(max-width: 680px) {
+  :root { --header: 56px; }
+  .wrap { width: calc(100% - 32px); }
+  .top .pill { min-height: 36px; font-size: .875rem; padding-inline: 14px; }
+  .brand { font-size: 1.05rem; }
+  .brand img { width: 31px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 0; align-content: space-evenly; padding-block: 27px 20px; }
+  .hero::after { background: linear-gradient(160deg,#172619ed,#1927189c 58%,#15201228); }
+  h1 { margin-block: 9px 12px; }
+  .hero .pill { margin-top: 13px; }
+  .hero-figure { width: min(84%,360px); justify-self: center; padding-top: 1svh; }
+  .stack { padding-block: 25px 38px; }
+  .switch button { min-height: 44px; }
+  .chapter-nav a { display: grid; place-items: center; min-height: 44px; }
+  .stories { --dock: 62px; }
+  .stack-card { width: 78%; border-radius: 10px; }
+  .story-inner { width: calc(100% - 32px); }
+  .story h2 { font-size: clamp(1.88rem,7.1vw,3.5rem); }
+  .cloth { border-radius: 15px; }
+  .shot { border-radius: 10px; }
+  .fabric-stage { height: min(100%,44svh); min-height: 0; }
+  .material-overlay { width: 79%; }
+  .folder-interaction { width: min(100%,49svh); }
+  .usage-stage { grid-template-columns: 1fr; width: min(100%,47svh); gap: 9px; }
+  .usage-stage .reel { width: 88%; justify-self: end; }
+  .usage-record { gap: 5px; }
+  .control-art { gap: 6px; }
+  .chapter-nav a { padding-inline: clamp(6px,2.3vw,11px); }
+}
+@media(max-width: 355px), (max-height: 620px) {
+  .story-inner { padding-top: 15px; gap: 8px; }
+  .sample-switch button { padding-inline: 7px; }
+  .sample-switch .fabric { width: 15px; height: 15px; }
+  .hero-figure { width: min(81%,300px); }
+  .usage-stage { width: min(100%,43svh); }
+}
+@media(max-height: 519px) {
+  .story-inner { min-height: 0; padding-block: 22px; }
+  .art { min-height: 220px; }
+  .fabric-stage { min-height: 170px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* Shared surfaces for the live interface illustrations. */
+.web-card, .folder-summary, .stack-card {
+  background: #fbfaf3;
+  color: #24382a;
+  border: 1px solid #203c2820;
+}
+.web-card, .folder-summary { border-radius: 15px; }
+.web-card small, .folder-summary small { display: block; color: #546555; }
+.material-card, .folder-summary, .usage-item {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: clamp(8px,1.6vw,16px);
+  padding: clamp(8px,1.6vw,16px);
+}
+.material-card > .fabric, .usage-item > .fabric {
+  width: clamp(39px,7vw,75px);
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 9px;
+}
+.material-info { display: grid; gap: 1px; }
+.material-remaining, .material-id { font-size: clamp(.75rem,1.4vw,.94rem); }
+.material-card strong { font-size: clamp(.875rem,1.7vw,1.1rem); }
+.shot[data-material] { background: #fbfaf3; }
+.shot[data-material] .web-card { border: 0; }
+.stack-card { padding: 7px; color: #24382a; }
+.stack-card .material-card, .stack-card .folder-summary { border: 0; }
+.stack-card .folder-summary { padding-block: 5px; }
+.stack-card .folder-summary small { font-size: .75rem; }
+.search-field, .filter-preview { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.search-preview { padding: 12px; }
+.search-field { background: #e9ede4; padding: 7px 9px; border-radius: 8px; font-size: .8rem; }
+.search-icon { width: 11px; height: 11px; border: 1.5px solid currentColor; border-radius: 50%; position: relative; margin-right: 3px; }
+.search-icon::after { content: ""; position: absolute; width: 5px; height: 1.5px; background: currentColor; transform: rotate(45deg); right: -4px; bottom: -2px; }
+.filter-preview { margin-top: 8px; }
+.filter-preview span, .status, .folder-count { border-radius: 20px; background: #e7eddf; padding: 3px 8px; font-size: .8rem; }
+.filter-preview span:first-child { background: #345541; color: white; }
+.folder-summary { min-height: 80px; }
+.folder-count { align-self: flex-start; margin-left: auto; }
+.folder-icon { position: relative; display: inline-block; flex: none; width: 27px; height: 18px; border-radius: 3px; background: #64816a; }
+.folder-icon::before { content: ""; position: absolute; width: 12px; height: 6px; top: -3px; left: 0; border-radius: 3px; background: inherit; }
+.folder-items { display: grid; gap: 8px; margin: 9px 0 0 13px; padding-left: 9px; border-left: 2px solid #6a8570; }
+.folder-trigger::after { bottom: 9px; }
+.work-card { padding: clamp(14px,3vw,28px); }
+.work-heading, .progress-label, .work-stages, .materials-list li, .usage-values div { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.progress-label { margin-top: 13px; }
+progress { width: 100%; height: 12px; accent-color: #507055; }
+.work-stages { margin-top: 8px; font-size: .875rem; }
+.metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin: 0 0 13px; text-align: center; }
+.metrics div { background: #edf0e8; padding: 6px 3px; border-radius: 9px; }
+.metrics dt { font-size: .75rem; }
+.metrics dd, .usage-values dd { margin: 0; font-weight: 650; }
+.materials-list { margin: 5px 0 0; padding: 0; list-style: none; font-size: .875rem; }
+.materials-list li + li { border-top: 1px solid #253a2524; }
+.materials-list li { padding: 4px 0; }
+.usage-values { margin: 0; padding: 9px 12px; font-size: .875rem; }
+.usage-values > div + div { margin-top: 3px; }
+.usage-item strong { font-size: .875rem; }
+.usage-item > .fabric { width: 42px; }
+@media(max-width: 355px) {
+  .usage-stage .reel { width: 100%; }
+  .usage-record { gap: 3px; }
+  .usage-item { padding-block: 5px; }
+}
+
+/* Patterns use CSS layers so the same swatch scales from a button to the hero. */
+.fabric {
+  --thread: repeating-linear-gradient(0deg, #fff1 0 1px, #18251b14 1px 2px, transparent 2px 4px),
+            repeating-linear-gradient(90deg, #fff1 0 1px, #18251b14 1px 2px, transparent 2px 4px);
+  display: block;
+  background-color: var(--cloth-color);
+  background-image: var(--fold, linear-gradient(transparent, transparent)), var(--thread), var(--pattern, linear-gradient(transparent, transparent));
+}
+.fabric-pine, .fabric-gingham {
+  --cloth-color: #849273;
+  --check: 22px;
+  --pattern: repeating-linear-gradient(0deg, #30442d58 0 var(--check), #e3dcc690 var(--check) calc(1.18 * var(--check)), transparent calc(1.18 * var(--check)) calc(2 * var(--check))),
+             repeating-linear-gradient(90deg, #30442d58 0 var(--check), #e3dcc690 var(--check) calc(1.18 * var(--check)), transparent calc(1.18 * var(--check)) calc(2 * var(--check)));
+}
+.fabric-gingham { --cloth-color: #aaa387; --check: 7px; }
+.fabric-apricot {
+  --cloth-color: #bd9272;
+  --pattern: radial-gradient(circle at 5px 5px, #f7dfc1 0 1.4px, transparent 2px) 0 0 / 17px 17px repeat;
+  background: var(--thread), var(--pattern), var(--cloth-color);
+}
+.fabric-leaf {
+  --cloth-color: #76876a;
+  --pattern: radial-gradient(ellipse 3px 1.4px at 8px 10px, #e4e0ae 82%, transparent 100%) 0 0 / 24px 24px,
+             radial-gradient(ellipse 1.7px 3px at 11px 8px, #e4e0ae 82%, transparent 100%) 0 0 / 24px 24px;
+  background: var(--thread), var(--pattern), var(--cloth-color);
+}
+.sample-switch .fabric { --check: 3px; }
+.hero-fabrics {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 76% 36%, #6c795e, #29392d 68%);
+}
+.hero-fabrics .fabric {
+  position: absolute;
+  width: 86%;
+  height: 72%;
+  border-radius: 20px 52px 24px 58px;
+  box-shadow: 7px 17px 45px #101a13b0, inset 0 2px 1px #fff3;
+}
+.hero-fabrics .fabric-gingham {
+  --check: 20px;
+  --fold: linear-gradient(118deg, #182b165e 30%, transparent 48%, #fff4 54%, #19281990 79%);
+  left: 18%;
+  top: -39%;
+  transform: rotate(-18deg);
+}
+.fabric-sage {
+  --cloth-color: #78856b;
+  --fold: linear-gradient(168deg, #20351b70 9%, #e6edcb21 28%, #26342668 39%, #f8f3da37 53%, #10261485 75%, #9fae8b4d);
+  right: -16%;
+  top: 16%;
+  transform: rotate(-17deg);
+}
+.fabric-clay {
+  --cloth-color: #92664d;
+  --fold: linear-gradient(174deg, #f6dcc25c, #4d30245d 23%, #e6b48355 33%, #2c211962 68%);
+  right: -10%;
+  bottom: -52%;
+  transform: rotate(10deg);
+}
+
+.hero-preview-label { padding: 1px 7px 4px; font-size: .875rem; font-weight: 650; color: #4a6450; }
+.hero-record { padding: 9px; border: 0; font-size: .875rem; }
+.hero-record .progress-label { margin-top: 6px; }
+.hero-record small { white-space: nowrap; }
+#cloth { inset: 0; }
+
+
+.app-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: center; align-items: stretch; gap: clamp(6px,2vw,20px); max-width: 850px; margin-inline: auto; }
+.app-preview { width: 100%; min-width: 0; padding: clamp(6px,1.7vw,16px); border: 1px solid #31463325; border-radius: 16px; background: #efeee5; color: #263a2c; box-shadow: 0 8px 22px #17282021; }
+.app-preview h3 { margin: 1px 0 8px; text-align: center; font-size: clamp(.95rem,2.2vw,1.35rem); }
+.app-preview h4 { margin: 4px 0; font-size: inherit; }
+.app-preview-card { padding: clamp(4px,1.3vw,12px); margin-top: 6px; background: #fffef8; border-radius: 9px; font-size: clamp(.68rem,1.5vw,.94rem); }
+.app-preview-card small { color: #536653; display: block; }
+.app-row, .app-material { display: flex; align-items: center; justify-content: space-between; gap: 3px 7px; flex-wrap: wrap; padding-block: 2px; }
+.app-material { justify-content: flex-start; flex-wrap: nowrap; }
+.app-material .fabric { width: clamp(18px,3vw,33px); aspect-ratio: 1; border-radius: 4px; flex: none; }
+.app-metrics { margin: 3px 0 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px; }
+.app-metrics > div { padding: 3px 2px; text-align: center; background: #f3f3eb; border-radius: 4px; }
+.app-metrics dd { margin: 0; font-weight: 700; }
+.app-preview .cost-match { background: #dfebd6; color: #25482d; border-radius: 5px; }
+.app-row.cost-match { padding-inline: 3px; }
+
+.story:has(#quilt-title) { --scene: #e9e9d9; --accent: #48614b; }
+.quilt-window { width: min(100%, 530px); background: #f8f6ec; color: #304735; border: 1px solid #63796243; border-radius: 17px; overflow: hidden; box-shadow: 0 13px 25px #2c402819; }
+.quilt-window figcaption { text-align: center; background: #e1e9db; padding: 6px; font-size: .875rem; font-weight: 650; }
+.quilt-design { display: grid; place-items: center; padding: clamp(8px, 2svh, 18px); background: radial-gradient(ellipse, #f6f2e4, #e6e4d8); }
+.quilt-sample {
+  --base: #e8dec4; --color: #587261; --warm: #b69261; --binding: #354f3e;
+  display: grid; grid-template-columns: repeat(4,1fr); width: min(100%, 28svh, 210px); aspect-ratio: 1;
+  background: var(--binding); border: 4px solid var(--binding); border-radius: 4px; box-shadow: 3px 7px 12px #45372430;
+}
+.quilt-patch {
+  background: repeating-linear-gradient(90deg,#fff2 0 1px, transparent 1px 3px), repeating-linear-gradient(0deg,#18251b20 0 1px,transparent 1px 3px), var(--patch, var(--base));
+  border: 1px dashed #534f3b59;
+}
+.patch-left { --patch: linear-gradient(135deg,var(--base) 50%,var(--color) 50%); }
+.patch-right { --patch: linear-gradient(225deg,var(--base) 50%,var(--color) 50%); }
+.patch-bottom { --patch: linear-gradient(135deg,var(--base) 50%,var(--color) 50%); }
+.patch-top { --patch: linear-gradient(315deg,var(--base) 50%,var(--color) 50%); }
+.patch-warm { --patch: var(--warm); }
+@media (max-height: 660px) {
+  .quilt-sample { width: min(100%, 22svh, 160px); }
+  .quilt-art { gap: 4px; }
+  .quilt-design { padding-block: 6px; }
+}
+
+.quilt-device-preview { width: min(100%, 530px); }
+.quilt-device-preview > .quilt-phone { width: min(100%, 236px); }
+.quilt-window figcaption { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding-inline: 9px; }
+.quilt-window figcaption span { border-radius: 20px; padding: 2px 8px; background: #41604b; color: #fffdef; font-size: .72rem; white-space: nowrap; }
+.quilt-phone-tools { padding: 7px 5px; display: flex; justify-content: space-evenly; gap: 4px; font-size: .75rem; }
+.quilt-phone-tools b { color: #3b694d; }
+.quilt-workspace { display: grid; grid-template-columns: max-content minmax(0,1fr) max-content; min-height: 142px; }
+.quilt-workspace .quilt-design { padding-inline: 6px; }
+.quilt-panel { display: flex; flex-direction: column; gap: 7px; padding: 8px clamp(4px,1.1vw,12px); font-size: clamp(.64rem,1.6vw,.87rem); border: 1px solid #d7dfd2; }
+.quilt-panel span { padding: 2px 4px; border-radius: 4px; background: #ecf0e6; }
 </style>
 </head>
 <body>
-<main>
-<h1>织记 · 自然</h1>
-<p>本地优先的手作记录应用 · Android 8.0+</p>
-<div class="card">
-<p><strong>最新版本 1.2.1d6（versionCode 46）</strong></p>
-<a class="btn" href="dl/latest.apk">下载最新 APK（28.2 MB）</a>
-<p>下载后请覆盖安装，数据会保留；升级前建议先在 App 内做完整备份。</p>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="data:image/png;base64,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" alt="">织记·自然</a>
+    <a class="pill" href="downloads/">下载 Android 版</a>
+  </div>
+</header>
+<main id="top">
+<section class="hero" aria-labelledby="heading">
+  <div class="hero-fabrics" aria-hidden="true">
+    <span class="fabric fabric-gingham"></span>
+    <span class="fabric fabric-sage"></span>
+    <span class="fabric fabric-clay"></span>
+  </div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">手作材料收纳</div>
+      <h1 id="heading">每一块布，<br><span>心中有数。</span></h1>
+      <p>整理布料、辅料和纸样，记录制作进度和每一次用料。</p>
+      <a class="pill" href="#usage">看看使用记录</a>
+    </div>
+    <figure class="hero-figure">
+      <div class="stack" id="preview-stack">
+        <div class="stack-card" data-depth="0">
+          <div class="hero-preview-label">手作库</div>
+          <div data-material="主卡"></div>
+        </div>
+        <div class="stack-card" data-depth="1" aria-hidden="true">
+          <div class="hero-preview-label">我的作品</div>
+          <div class="web-card hero-record">
+            <div class="work-heading"><strong>春野手提包</strong><span class="status">进行中</span></div>
+            <div class="progress-label"><span>制作进度</span><strong>65%</strong></div>
+            <progress value="65" max="100" aria-label="制作进度">65%</progress>
+          </div>
+        </div>
+        <div class="stack-card" data-depth="2" aria-hidden="true">
+          <div class="hero-preview-label">使用记录</div>
+          <div class="web-card hero-record">
+            <div class="work-heading"><strong>春野手提包</strong><small>制作 3 件</small></div>
+            <div class="progress-label"><span>格纹布 1.5 米</span><strong>30 元</strong></div>
+          </div>
+        </div>
+      </div>
+      <figcaption><div class="switch" aria-label="切换首屏功能预览" role="group">
+        <button type="button" data-stack="0" aria-controls="preview-stack" aria-pressed="true">物料记录</button>
+        <button type="button" data-stack="1" aria-controls="preview-stack" aria-pressed="false">作品记录</button>
+        <button type="button" data-stack="2" aria-controls="preview-stack" aria-pressed="false">使用记录</button>
+      </div></figcaption>
+    </figure>
+  </div>
+</section>
+<div class="stories">
+  <div class="stage">
+    <section class="story" id="usage" aria-labelledby="usage-title">
+      <div class="story-inner">
+        <div class="story-copy">
+          <div class="eyebrow">物料 · 使用记录 · 作品</div>
+          <h2 id="usage-title">一笔用料，连起库存和作品成本。</h2>
+          <p>保存同一笔使用记录后，格纹布库存扣掉 1.5 米，这笔 30 元计入春野手提包的制作成本。</p>
+        </div>
+        <div class="art app-pair">
+          <article class="app-preview" aria-labelledby="usage-preview-title">
+            <h3 id="usage-preview-title">使用记录</h3>
+            <div class="app-preview-card">
+              <div class="app-row"><span>关联作品</span><strong>春野手提包</strong></div>
+              <div class="app-row cost-match"><span>本次成本</span><strong>30 元</strong></div>
+            </div>
+            <div class="app-preview-card">
+              <div class="app-row"><span>本次制作数量</span><strong>3 件</strong></div>
+              <h4>本次实际消耗</h4>
+              <div class="app-material"><span class="fabric fabric-gingham" aria-hidden="true"></span><strong>鼠尾草格纹布</strong></div>
+              <div class="app-row"><span>用量 1.5 米</span><small>剩余 3 米</small></div>
+            </div>
+          </article>
+          <article class="app-preview" aria-labelledby="work-preview-title">
+            <h3 id="work-preview-title">作品详情</h3>
+            <div class="app-preview-card">
+              <div class="app-row"><strong>春野手提包</strong><small>进行中</small></div>
+              <small>编号 ZP0001</small>
+              <progress value="65" max="100" aria-label="制作进度 65%"></progress>
+              <dl class="app-metrics"><div><dt>累计制作</dt><dd>3 件</dd></div><div class="cost-match"><dt>累计成本</dt><dd>30 元</dd></div></dl>
+            </div>
+            <div class="app-preview-card"><h4>物料关联</h4><div class="app-material"><span class="fabric fabric-gingham" aria-hidden="true"></span><div><strong>鼠尾草格纹布</strong><small>编号 BL0001</small></div></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="story" id="works" aria-labelledby="works-title">
+      <div class="story-inner">
+        <div class="story-copy">
+          <div class="eyebrow">材料清单与快捷复记</div>
+          <h2 id="works-title">同一件作品，下次直接复记。</h2>
+          <p>把这笔记录折算成单件用量，存进春野手提包的材料清单。下次再做，只需选作品和制作数量。</p>
+        </div>
+        <div class="art control-art" data-gallery>
+          <div class="reel" id="work-preview">
+            <div class="shot web-card work-card" data-frame="progress" aria-hidden="true">
+              <div class="work-heading"><strong>快捷复记</strong><span class="status">制作 3 件</span></div>
+              <ul class="materials-list"><li><span>每件格纹布</span><strong>0.5 米</strong></li><li><span>本次用量</span><strong>1.5 米</strong></li><li><span>本次用料成本</span><strong>30 元</strong></li></ul>
+            </div>
+            <div class="shot web-card work-card" data-frame="list" data-active>
+  <dl class="metrics"><div><dt>累计制作</dt><dd>3 件</dd></div><div><dt>累计成本</dt><dd>30 元</dd></div><div><dt>单件用料成本</dt><dd>10 元</dd></div></dl>
+  <strong>材料清单</strong><ul class="materials-list"><li><span>鼠尾草格纹布</span><span>0.5 米／件</span></li><li><span>手提包纸样</span><span>复用</span></li></ul>
 </div>
-<div class="card">
-<p>SHA-256：<code>bb508c86e437fe0f361c8d4f6b141fd22d5afd405b540da5182bb24301a5bba3</code></p>
-<p>签名证书：<code>32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e</code></p>
-<p>构建提交：<code>c716efd64f19967a37b85241462ee379588b3cfe</code></p>
-<p>发布时间：2026-11-29T09:41:48Z</p>
+          </div>
+          <div class="switch" aria-label="查看作品详情" role="group">
+            <button type="button" data-choice="list" aria-controls="work-preview" aria-pressed="true">成本与清单</button>
+            <button type="button" data-choice="progress" aria-controls="work-preview" aria-pressed="false">快捷复记</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="story" id="library" aria-labelledby="library-title">
+      <div class="story-inner">
+        <div class="story-copy">
+          <div class="eyebrow">DIY 布料图案</div>
+          <h2 id="library-title">给下一块布试试花色。</h2>
+          <p>从模板出发搭配图案和颜色。点选布样，看看格纹、点织和微花铺开的样子。</p>
+        </div>
+        <div class="art fabric-art" data-gallery>
+          <div class="fabric-stage">
+            <div class="cloth" id="cloth">
+              <span class="fabric fabric-pine" role="img" aria-label="松影细格模板布样" data-frame="pine" data-active></span>
+              <span class="fabric fabric-apricot" role="img" aria-label="暖杏点织模板布样" data-frame="apricot" aria-hidden="true"></span>
+              <span class="fabric fabric-leaf" role="img" aria-label="籽叶微花模板布样" data-frame="leaf" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="switch sample-switch" aria-label="切换 DIY 布样" role="group">
+            <button type="button" data-choice="pine" aria-controls="cloth" aria-pressed="true"><span class="fabric fabric-pine" aria-hidden="true"></span>松影细格</button>
+            <button type="button" data-choice="apricot" aria-controls="cloth" aria-pressed="false"><span class="fabric fabric-apricot" aria-hidden="true"></span>暖杏点织</button>
+            <button type="button" data-choice="leaf" aria-controls="cloth" aria-pressed="false"><span class="fabric fabric-leaf" aria-hidden="true"></span>籽叶微花</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="story" id="quilt" aria-labelledby="quilt-title">
+      <div class="story-inner">
+        <div class="story-copy">
+          <div class="eyebrow">拼布 · 电脑工作台</div>
+          <h2 id="quilt-title">手机配布，电脑细调。</h2>
+          <p>在手机上搭配布料、调整裁片。同一局域网内，用电脑浏览器打开工作台，借助键鼠细调，保存后可回手机继续编辑。</p>
+        </div>
+        <div class="art control-art quilt-art" data-gallery>
+          <div class="reel quilt-device-preview" id="quilt-design">
+            <figure class="quilt-window quilt-phone" data-frame="phone" data-active>
+              <figcaption>拼布编辑 <span>保存</span></figcaption>
+              <div class="quilt-design"><div class="quilt-sample" role="img" aria-label="同一块拼布方案"></div></div>
+              <div class="quilt-phone-tools"><b>拼片</b><span>接缝</span><span>贴布</span><span>绗线</span></div>
+            </figure>
+            <figure class="quilt-window quilt-desktop" data-frame="desktop" aria-hidden="true">
+              <figcaption>织记 · 拼布工作台 <span>保存到手机</span></figcaption>
+              <div class="quilt-workspace">
+                <div class="quilt-panel"><b>图层</b><span>拼片</span><span>贴布</span><span>绗线</span></div>
+                <div class="quilt-design"><div class="quilt-sample" role="img" aria-label="同一块拼布方案"></div></div>
+                <div class="quilt-panel"><b>裁片属性</b><span>位置</span><span>旋转</span><span>布纹</span></div>
+              </div>
+            </figure>
+          </div>
+          <div class="switch" role="group" aria-label="切换拼布编辑界面">
+            <button type="button" data-choice="phone" aria-controls="quilt-design" aria-pressed="true">手机界面</button>
+            <button type="button" data-choice="desktop" aria-controls="quilt-design" aria-pressed="false">电脑工作台</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="story" id="folders" aria-labelledby="folders-title">
+      <div class="story-inner">
+        <div class="story-copy">
+          <div class="eyebrow">文件夹收纳</div>
+          <h2 id="folders-title">同款放一起，每份单独看。</h2>
+          <p>这组格纹棉布收进同一个文件夹。点开后，每份布的编号和余量仍然清楚可查。</p>
+        </div>
+        <div class="art folder-art">
+          <div class="folder-interaction">
+            <button class="folder-trigger" type="button" aria-expanded="false" aria-controls="folder-contents" aria-label="格纹棉布文件夹">
+              <span class="shot folder-summary"><span class="folder-icon" aria-hidden="true"></span><span><strong>格纹棉布</strong><small>剩余 27 米 · 共 6 份</small></span><span class="folder-count">×6</span></span>
+            </button>
+            <div class="folder-contents" id="folder-contents" aria-hidden="true"><div>
+              <div class="folder-items"><div data-material="BL0002"></div><div data-material="BL0003"></div></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav class="chapter-nav" aria-label="功能导览">
+      <a href="#usage">用料与成本</a><a href="#works">复记</a><a href="#library">DIY</a><a href="#quilt">拼布</a><a href="#folders">收纳</a>
+    </nav>
+  </div>
 </div>
-<div class="card">
-<p><strong>更新说明</strong></p>
-<pre>## 织记 v1.2.1d6
-
-本次更新：
-
-- 账号入口移到页面顶部，注册、登录与邮箱相关操作收纳得更清爽。
-- 注册流程改进：需要再次确认密码，并通过邮箱验证码校验邮箱，减少填错邮箱
-  导致后续无法找回的情况。输入有误时会直接在对应输入框下提示。
-- Plus 页面新增会员到期日期展示，长邮箱地址可滚动查看完整内容。
-- 新增创作用量卡片，按账号状态展示当前用量与额度说明。
-
-如遇问题，请通过应用内「问题反馈」提交。</pre>
-</div>
-<p class="foot">更新清单：<a href="dl/stable.json">dl/stable.json</a> · 历史版本见 <a href="https://github.com/youyoudezhuzhu/ZhiJi-Release/releases">GitHub Releases</a></p>
-<p class="foot">所有文件通过 HTTPS 分发；App 下载后会校验 SHA-256 与 APK 签名。</p>
 </main>
+<footer class="wrap foot">
+  <span>织记·自然 · 界面演示</span>
+  <a href="https://github.com/youyoudezhuzhu/ZhiJi-Release/releases">版本记录</a>
+</footer>
+<template id="material-template">
+  <div class="web-card material-card">
+    <span class="fabric fabric-gingham" aria-hidden="true"></span>
+    <div class="material-info">
+      <strong></strong>
+      <span class="material-remaining"></span>
+      <small class="material-id"></small>
+    </div>
+  </div>
+</template>
+<script>
+// 每份物料的演示数据集中维护，首页、文件夹和库存对照共用同一卡片。
+const inventory = {
+  '主卡': { name: '鼠尾草格纹布', id: 'BL0001', remaining: '4.5' },
+  'BL0002': { name: '格纹棉布', id: 'BL0002', remaining: '4.5' },
+  'BL0003': { name: '格纹棉布', id: 'BL0003', remaining: '4.5' },
+};
+const cardTemplate = document.querySelector('#material-template');
+document.querySelectorAll('[data-material]').forEach(host => {
+  const key = host.dataset.material;
+  const material = inventory[key === '记录后' ? '主卡' : key];
+  const card = cardTemplate.content.cloneNode(true);
+  card.querySelector('strong').textContent = material.name;
+  card.querySelector('.material-id').textContent = material.id;
+  const remaining = key === '记录后' ? '3' : material.remaining;
+  card.querySelector('.material-remaining').textContent = `幅宽 1.45 米 · 剩余 ${remaining} 米`;
+  host.append(card);
+});
+
+const stack = [...document.querySelectorAll('.stack-card')];
+const stackButtons = [...document.querySelectorAll('[data-stack]')];
+stackButtons.forEach((button, selected) => {
+  button.addEventListener('click', () => {
+    stack.forEach((image, index) => {
+      image.dataset.depth = (index - selected + stack.length) % stack.length;
+    });
+    stack.forEach((image, index) => image.setAttribute('aria-hidden', String(index !== selected)));
+    stackButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  });
+});
+
+document.querySelectorAll('[data-gallery]').forEach(gallery => {
+  const buttons = [...gallery.querySelectorAll('[data-choice]')];
+  const frames = [...gallery.querySelectorAll('[data-frame]')];
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    frames.forEach(frame => {
+      const current = frame.dataset.frame === button.dataset.choice;
+      frame.toggleAttribute('data-active', current);
+      frame.setAttribute('aria-hidden', String(!current));
+    });
+  }));
+});
+
+const folderButton = document.querySelector('.folder-trigger');
+const folderContents = document.querySelector('#folder-contents');
+folderButton.addEventListener('click', () => {
+  const open = folderButton.getAttribute('aria-expanded') !== 'true';
+  folderButton.setAttribute('aria-expanded', String(open));
+  folderContents.setAttribute('aria-hidden', String(!open));
+  folderContents.toggleAttribute('data-open', open);
+});
+
+const stories = document.querySelector('.stories');
+const stage = stories.querySelector('.stage');
+const chapters = [...stage.querySelectorAll('.story')];
+stories.style.setProperty('--transitions', chapters.length - 1);
+const links = [...stage.querySelectorAll('.chapter-nav a')];
+const header = document.querySelector('.top');
+const animateStories = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 520px)');
+const stops = chapters.map((chapter, index) => {
+  const stop = document.createElement('span');
+  stop.className = 'story-stop';
+  stop.style.setProperty('--index', index);
+  stop.dataset.target = chapter.id;
+  stories.append(stop);
+  return stop;
+});
+let enhanced = false;
+let pending = false;
+let active = -1;
+let headerHeight = 0;
+let stepHeight = 0;
+let trackTop = 0;
+let visibleChapters = new Set();
+const chapterOffsets = chapters.map(() => 0);
+const clamp = value => Math.max(0, Math.min(1, value));
+
+function render() {
+  pending = false;
+  if (!enhanced || !stepHeight) return;
+  const position = Math.max(0, (scrollY + headerHeight - trackTop) / stepHeight);
+  const outgoing = Math.min(chapters.length - 1, Math.floor(position + .0001));
+  const incoming = Math.min(outgoing + 1, chapters.length - 1);
+  const progress = clamp((position - outgoing - .60) / .40);
+  const travel = progress * progress * (3 - 2 * progress);
+  const nextActive = travel >= .86 ? incoming : outgoing;
+
+  const moving = incoming !== outgoing && travel > 0;
+  const nextVisible = moving ? new Set([outgoing, incoming]) : new Set([outgoing]);
+  for (const index of visibleChapters) {
+    if (!nextVisible.has(index)) {
+      chapters[index].removeAttribute('data-visible');
+      chapters[index].style.transform = '';
+      chapterOffsets[index] = 0;
+    }
+  }
+  for (const index of nextVisible) {
+    const chapter = chapters[index];
+    if (!visibleChapters.has(index)) chapter.setAttribute('data-visible', '');
+    const offset = index === outgoing ? (moving ? -travel * 13 : 0) : (1 - travel) * 100;
+    if (chapterOffsets[index] !== offset) {
+      chapter.style.transform = offset ? `translate3d(0,${offset}%,0)` : '';
+      chapterOffsets[index] = offset;
+    }
+  }
+  visibleChapters = nextVisible;
+
+  if (nextActive !== active) {
+    active = nextActive;
+    chapters.forEach((chapter, index) => {
+      const current = index === active;
+      chapter.inert = !current;
+      chapter.setAttribute('aria-hidden', String(!current));
+      if (current) links[index].setAttribute('aria-current', 'step');
+      else links[index].removeAttribute('aria-current');
+    });
+  }
+}
+
+function schedule() {
+  if (!pending && enhanced) {
+    pending = true;
+    requestAnimationFrame(render);
+  }
+}
+
+function measure() {
+  if (!enhanced) return;
+  headerHeight = header.offsetHeight;
+  trackTop = stories.getBoundingClientRect().top + scrollY;
+  stepHeight = stops[1].offsetTop - stops[0].offsetTop;
+  schedule();
+}
+
+function setMotionMode() {
+  enhanced = animateStories.matches;
+  active = -1;
+  visibleChapters = new Set();
+  chapterOffsets.fill(0);
+  chapters.forEach((chapter, index) => {
+    const stop = stops[index];
+    chapter.removeAttribute('id');
+    chapter.removeAttribute('data-visible');
+    chapter.style.transform = '';
+    stop.removeAttribute('id');
+    (enhanced ? stop : chapter).id = stop.dataset.target;
+    if (!enhanced) {
+      chapter.inert = false;
+      chapter.removeAttribute('aria-hidden');
+    }
+  });
+  document.documentElement.classList.toggle('enhanced', enhanced);
+  measure();
+  render();
+}
+
+setMotionMode();
+if (enhanced && location.hash && document.getElementById(location.hash.slice(1))) {
+  requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+}
+animateStories.addEventListener('change', setMotionMode);
+addEventListener('resize', measure);
+const layoutObserver = new ResizeObserver(measure);
+layoutObserver.observe(header);
+layoutObserver.observe(document.querySelector('.hero'));
+addEventListener('scroll', schedule, {passive: true});
+
+const quiltPatchColors = [
+  ['plain','left','right','plain'],
+  ['bottom','warm','warm','top'],
+  ['top','warm','warm','bottom'],
+  ['plain','right','left','plain'],
+];
+document.querySelectorAll('.quilt-sample').forEach(sample => {
+  quiltPatchColors.flat().forEach(color => {
+    const patch = document.createElement('span');
+    patch.className = 'quilt-patch patch-' + color;
+    patch.setAttribute('aria-hidden', 'true');
+    sample.append(patch);
+  });
+});
+</script>
 </body>
 </html>

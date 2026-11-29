@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render docs/index.html from the release update-manifest.json."""
+"""Render docs/downloads/index.html from the release update-manifest.json."""
 import json
 import sys
 
@@ -30,11 +30,12 @@ pre{white-space:pre-wrap;color:#6f6a61;font-size:13px;margin:0}
 </head>
 <body>
 <main>
+<p><a href="../">返回织记官网</a></p>
 <h1>织记 · 自然</h1>
 <p>本地优先的手作记录应用 · Android 8.0+</p>
 <div class="card">
 <p><strong>最新版本 %s（versionCode %d）</strong></p>
-<a class="btn" href="dl/latest.apk">下载最新 APK（%.1f MB）</a>
+<a class="btn" href="../dl/latest.apk">下载最新 APK（%.1f MB）</a>
 <p>下载后请覆盖安装，数据会保留；升级前建议先在 App 内做完整备份。</p>
 </div>
 <div class="card">
@@ -47,7 +48,7 @@ pre{white-space:pre-wrap;color:#6f6a61;font-size:13px;margin:0}
 <p><strong>更新说明</strong></p>
 <pre>%s</pre>
 </div>
-<p class="foot">更新清单：<a href="dl/stable.json">dl/stable.json</a> · 历史版本见 <a href="https://github.com/youyoudezhuzhu/ZhiJi-Release/releases">GitHub Releases</a></p>
+<p class="foot">更新清单：<a href="../dl/stable.json">dl/stable.json</a> · 历史版本见 <a href="https://github.com/youyoudezhuzhu/ZhiJi-Release/releases">GitHub Releases</a></p>
 <p class="foot">所有文件通过 HTTPS 分发；App 下载后会校验 SHA-256 与 APK 签名。</p>
 </main>
 </body>
