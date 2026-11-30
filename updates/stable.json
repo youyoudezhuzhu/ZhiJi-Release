@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "stable",
-  "version_name": "1.2.1d7",
-  "version_code": 47,
-  "apk_url": "https://youyoudezhuzhu.github.io/ZhiJi-Release/dl/latest.apk?v=47",
-  "apk_url_alt": "https://github.com/youyoudezhuzhu/ZhiJi-Release/releases/download/v1.2.1d7/ZhiJi-v1.2.1d7-original-signed.apk",
-  "sha256": "d52fa6dc39e8350adbe1daf44a75abdad868dfafc7731ac0f25ef77ba0a33a41",
+  "version_name": "1.2.1d8",
+  "version_code": 48,
+  "apk_url": "https://youyoudezhuzhu.github.io/ZhiJi-Release/dl/latest.apk?v=48",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/ZhiJi-Release/releases/download/v1.2.1d8/ZhiJi-v1.2.1d8-original-signed.apk",
+  "sha256": "8cb8640c242b7d254ae21a25a6d58ed56d8ca8a035aacd9783f063d3e8f407d8",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "eb2cd1ebcda3ad1d53e9cccc8f2448f163c95d27",
-  "notes": "## 织记 v1.2.1d7\n\n本次更新：\n\n- 备份支持可逆 JPEG 压缩，无损备份体积明显减小，恢复后图片质量不变。\n- 加强 Plus 权益的校验：应用会检查安装包是否被篡改、运行环境中是否存在\n  注入工具，发现异常时按未授权处理。已购买用户的正常使用不受影响。\n- 修复若干界面细节。\n\n如遇问题，请通过应用内「问题反馈」提交。",
-  "published_at": "2026-11-29T23:40:01Z"
+  "source_commit": "5604960991fd03e04e5f65e2eb417753ac627063",
+  "notes": "## 织记 v1.2.1d8\n\n本次更新：\n\n- 修复已购买 Plus 的用户可能出现权益无法识别的问题。此前版本解析授权\n  凭证所用的公钥有误，导致凭证验签失败、Plus 权益被误判为未开通。\n  本版已修正，更新后重新打开应用即可恢复。\n\n如遇问题，请通过应用内「问题反馈」提交。",
+  "published_at": "2026-11-30T01:33:02Z"
 }
