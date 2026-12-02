@@ -3,241 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f5ec">
-<meta name="description" content="用织记·自然整理布料、物品和纸样，查看库存余量，记录作品用料。">
-<title>织记·自然 · 手作材料收纳</title>
+<meta name="theme-color" content="#1f3327">
+<meta name="description" content="织记·自然：本地优先的手作材料记录。整理布料、纸样与物品，查看余量，记录作品用料与成本，支持 DIY 布样与拼布设计。">
+<title>织记·自然 · 每一块布都有记录</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="织记·自然">
+<meta property="og:title" content="织记·自然 · 每一块布都有记录">
+<meta property="og:description" content="整理布料、纸样与物品，查看余量，记录作品用料与成本。本地优先，离线可用。">
+<meta property="og:url" content="https://zhiji.yiling.win/">
+<meta property="og:image" content="https://zhiji.yiling.win/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zhiji.yiling.win/">
+<link rel="icon" href="app-icon.png">
 <style>
 :root {
   color-scheme: light;
-  --paper: #f7f5ec;
-  --ink: #202f25;
-  --pine: #294636;
+  --paper: #f7f3e8;
+  --paper-deep: #f0ebdd;
+  --ink: #22302a;
+  --pine: #24402f;
+  --pine-deep: #1b3327;
+  --sage: #dce5d6;
+  --cream: #fbf8ef;
+  --gold: #e7d6a8;
+  --clay: #a9765a;
+  --muted: #5d665c;
+  --line: #2230261f;
   --header: 64px;
   --screen: calc(100svh - var(--header));
   --step: max(420px, .92 * var(--screen));
   --ease: cubic-bezier(.22,.72,.19,1);
 }
 * { box-sizing: border-box; }
-html { scroll-padding-top: var(--header); }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: var(--header); scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid #b26941; outline-offset: 4px; }
-h1, h2, p, figure { margin: 0; }
-h1, h2 { font-family: "Songti SC","Noto Serif CJK SC","SimSun",serif; letter-spacing: -.045em; }
-.wrap { width: min(calc(100% - 72px), 1160px); margin-inline: auto; }
-.top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid #24362717; }
-.top .wrap, .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.top .wrap { height: calc(var(--header) - 1px); }
-.top-links { display: flex; align-items: center; gap: clamp(6px, 2vw, 12px); }
-.account-avatar {
-  position: relative; display: block; flex: 0 0 40px; width: 40px; height: 40px;
-  border: 1px solid #4968553d; border-radius: 50%; color: var(--pine); background: #e8eee5;
+h1, h2, p, figure, ul { margin: 0; }
+h1, h2 { font-family: "Songti SC","Noto Serif CJK SC","SimSun",serif; letter-spacing: -.035em; text-wrap: balance; }
+p, li, .feature-card span:last-child, .trust-points span:last-child { text-wrap: pretty; }
+.wrap { width: min(calc(100% - 72px), 1180px); margin-inline: auto; }
+.eyebrow { letter-spacing: .16em; font-size: .72rem; font-weight: 700; text-transform: uppercase; }
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 42px; border-radius: 99px; padding: 0 19px;
+  background: var(--pine); color: #fdfaf1; font-weight: 650; font-size: .92rem; white-space: nowrap;
+  box-shadow: 0 3px 10px #1b2f2329; transition: background .25s, transform .25s var(--ease), box-shadow .25s;
 }
-.account-avatar:hover { background: #dae7da; }
-.account-avatar:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
-.account-avatar::before, .account-avatar::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); border: 1.6px solid currentColor; }
-.account-avatar::before { top: 9px; width: 9px; height: 9px; border-radius: 50%; }
-.account-avatar::after { top: 21px; width: 17px; height: 9px; border-radius: 14px 14px 5px 5px; }
-#plus { scroll-margin-top: calc(var(--header) + 16px); padding-block: 44px; }
-.plus-panel { padding: clamp(20px, 5vw, 36px); border-radius: 24px; background: #e8eee5; }
-.plus-panel h2 { margin: 0 0 8px; }
-.plus-panel p { max-width: 36em; margin: 0 0 16px; }
-.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1.18rem; }
-.brand img { width: 36px; border-radius: 10px; }
-.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; border-radius: 50px; padding: 8px 19px; background: var(--pine); color: white; font-weight: 600; white-space: nowrap; }
-.pill:hover { background: #3a5847; }
-.hero { position: relative; isolation: isolate; background: #293b2c; color: white; overflow: hidden; }
-.hero::after { content: ""; position: absolute; inset: 0; }
-.hero::after { z-index: -1; background: linear-gradient(100deg,#172619ed,#192718b0 42%,#15201224 84%); }
-.hero .wrap { min-height: var(--screen); display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 6%; padding-block: 42px; }
-.eyebrow { letter-spacing: .11em; font-size: .875rem; font-weight: 700; }
-.hero .eyebrow { color: #eee2bc; }
-h1 { font-size: clamp(3.1rem,7.2vw,6.2rem); font-weight: 650; line-height: 1.12; margin-block: 15px 18px; }
-h1 span { color: #eee0b8; }
-.hero p { max-width: 24em; color: #f7f3e8; font-size: clamp(1rem,1.65vw,1.25rem); }
-.hero .pill { margin-top: 24px; background: #f5edda; color: var(--pine); }
-.hero .pill:hover { background: white; }
-.hero-figure { width: 100%; max-width: 515px; justify-self: end; }
-.stack { display: grid; isolation: isolate; padding: 24px 6% 44px; pointer-events: none; }
-.stack-card { display: block; grid-area: 1/1; width: 83%; margin: auto; border: 2px solid #fff9e9; border-radius: 15px; box-shadow: 0 12px 34px #14201455; transition: transform .55s var(--ease); }
-.stack [data-depth="0"] { z-index: 3; transform: translate3d(10%,22px,0) rotate(-2deg); }
-.stack [data-depth="1"] { z-index: 2; transform: translate3d(-7%,-5px,0) rotate(5deg); }
-.stack [data-depth="2"] { z-index: 1; transform: translate3d(-12%,-15px,0) rotate(-6deg); }
-.hero-figure figcaption { display: flex; justify-content: center; position: relative; z-index: 1; }
-.switch { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 3px; border-radius: 30px; background: var(--switch-bg, #ffffff80); }
-.switch button { padding: 5px 12px; border-radius: 30px; border: 0; min-height: 36px; background: transparent; font-size: .875rem; white-space: nowrap; }
-.switch button[aria-pressed="true"] { background: var(--switch-active, var(--pine)); color: var(--switch-text, white); }
-.hero .switch { --switch-bg: #1e3429e8; --switch-active: #f8efd8; --switch-text: #21372a; }
+.pill:hover { background: #31523f; transform: translateY(-1px); box-shadow: 0 6px 18px #1b2f2338; }
+.pill:active { transform: none; }
+.pill svg { width: 16px; height: 16px; flex: none; }
 
-.stories { position: relative; --dock: 48px; }
-.story { --scene: #e7ebdb; --accent: #3a543b; position: relative; background: var(--scene); }
-.story:has(#folders-title) { --scene: #e0e9e2; --accent: #315b50; }
-.story:has(#works-title) { --scene: #eee1d1; --accent: #784d39; }
-.story:has(#usage-title) { --scene: #283e33; --accent: #dfdfc2; color: #fbf5e7; }
-.story-inner { min-height: var(--screen); display: grid; grid-template-rows: auto minmax(0,1fr); gap: clamp(12px,3svh,32px); width: min(calc(100% - 64px), 1040px); margin: auto; padding: clamp(19px,5svh,54px) 0 24px; }
-.story-copy { text-align: center; }
-.story h2 { font-size: clamp(2.25rem,5.6vw,4.65rem); line-height: 1.15; margin: 5px 0 7px; font-weight: 650; text-wrap: balance; }
-.story .eyebrow { color: var(--accent); }
-.story-copy p { max-width: 35em; margin-inline: auto; font-size: clamp(1rem,1.8vw,1.15rem); }
-.art { align-self: stretch; min-height: 0; width: 100%; display: grid; place-items: center; }
-.shot { width: 100%; height: auto; border-radius: 15px; box-shadow: 0 12px 30px #25332826; }
+/* —— 顶栏 —— */
+.top { position: sticky; top: 0; z-index: 50; background: #f7f3e8f5; backdrop-filter: blur(14px); border-bottom: 1px solid #22302614; }
+.top .wrap { height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; font-weight: 700; font-size: 1.06rem; letter-spacing: .01em; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 2px 6px #1b2f232e; flex: none; }
+.brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brand-short { display: none; }
+.top-links { display: flex; align-items: center; gap: 8px; flex: none; }
+.top-link { font-size: .9rem; color: var(--muted); padding: 8px 11px; border-radius: 99px; transition: background .2s, color .2s; }
+.top-link:hover { background: #e9e4d5; color: var(--ink); }
+.top-download { min-height: 40px; padding: 0 16px; font-size: .88rem; }
+.plus-link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 12px;
+  border: 1px solid #22302626; border-radius: 99px; background: #fbf8ef;
+  color: var(--pine); font-size: .88rem; font-weight: 650; transition: background .2s, border-color .2s;
+}
+.plus-link:hover { background: #fffbee; border-color: #22302640; }
+.plus-link .star { color: #b98a3e; font-size: .9rem; line-height: 1; }
+.label-short { display: none; }
 
-.fabric-art { grid-template-rows: minmax(0,1fr) auto; gap: clamp(9px,2svh,20px); }
-.fabric-stage { width: min(100%,790px); height: 100%; min-height: min(36svh,300px); position: relative; }
-.cloth { position: absolute; inset: 0 9% 9% 0; border-radius: 23px; overflow: hidden; background: #65785b; box-shadow: 0 14px 30px #20352530; }
-.cloth > .fabric, .reel > [data-frame] { transition: opacity .32s, transform .45s var(--ease); }
-.cloth > .fabric { position: absolute; inset: 0; opacity: 0; transform: scale(1.045); }
-.cloth > .fabric[data-active] { opacity: 1; transform: none; }
-.material-overlay { position: absolute; width: min(69%,490px); right: 0; bottom: 0; border: 2px solid #ffffff99; }
-.sample-switch button { display: flex; align-items: center; gap: 6px; }
-.sample-switch .fabric { width: 19px; height: 19px; flex: none; border-radius: 50%; }
-.folder-art { grid-template-rows: 1fr; }
-.folder-interaction { width: min(100%,580px,50svh); align-self: center; }
-.folder-trigger { position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; border-radius: 15px; }
-.folder-trigger::after { content: "展开"; position: absolute; right: 4%; bottom: 13%; border-radius: 24px; padding: 3px 11px; background: var(--pine); color: white; font-size: .875rem; }
-.folder-trigger[aria-expanded="true"]::after { content: "收起"; }
-.folder-contents { display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(-12px); transition: grid-template-rows .48s var(--ease), opacity .23s, transform .48s var(--ease); }
-.folder-contents[data-open] { grid-template-rows: 1fr; opacity: 1; transform: none; }
-.folder-contents > div { overflow: hidden; }
-.folder-contents img { margin-top: 10px; width: 100%; border-radius: 11px; }
-.control-art { grid-template-rows: minmax(0,1fr) auto; gap: 12px; }
-.reel { width: min(100%, 600px, 65svh); position: relative; display: grid; align-items: center; justify-items: center; }
-.reel > [data-frame] { width: 100%; grid-area: 1/1; opacity: 0; transform: translateX(10px); pointer-events: none; }
-.reel > [data-frame][data-active] { opacity: 1; transform: none; }
-.usage-stage { width: min(100%,790px); display: grid; grid-template-columns: 1.14fr 1fr; gap: 16px; align-items: center; }
-.usage-stage .shot { border: 1px solid #fff9ed33; }
-.usage-stage .reel { width: 100%; }
-.usage-record { display: grid; gap: 10px; }
-.usage-label { font-size: .875rem; color: #eee9d7; margin-bottom: -5px; font-weight: 650; }
-.usage-art .switch { --switch-bg: #fff9ed22; --switch-active: #eee7d1; --switch-text: #233c30; }
-.chapter-nav { display: none; }
-.foot { min-height: 100px; padding-block: 18px; font-size: .875rem; }
-.foot span { color: #536153; }
-.foot a:hover { text-decoration: underline; }
+/* —— 首屏 —— */
+.hero { position: relative; isolation: isolate; overflow: hidden; background: #203528; color: #f8f3e6; }
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(100deg,#16241aea 0%,#18271aa8 44%,#16241a1f 80%),
+              linear-gradient(180deg,#0f1a1400 62%,#0f1a146b 100%);
+}
+.hero .wrap {
+  position: relative; z-index: 1; min-height: var(--screen);
+  display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,.96fr);
+  align-items: center; gap: clamp(30px,5vw,76px);
+  padding-block: clamp(40px,7vh,78px) clamp(38px,6vh,62px);
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px;
+  border-radius: 99px; border: 1px solid #ffffff1f; background: #ffffff12;
+  color: #eee2bc; font-size: .78rem; font-weight: 650; letter-spacing: .09em;
+}
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px #e7d6a826; }
+h1 { font-size: clamp(3rem,6.3vw,5.5rem); font-weight: 600; line-height: 1.09; margin-block: 18px 0; letter-spacing: -.045em; }
+h1 span { color: #ecdcae; }
+.hero-lead { max-width: 32em; margin-top: 20px; color: #efe9da; font-size: clamp(1rem,1.35vw,1.16rem); line-height: 1.75; }
+.hero-lead span { display: inline-block; }
+.hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 28px; }
+.hero-download { min-height: 50px; padding: 0 24px; font-size: 1rem; background: #f2e7c9; color: #21382b; box-shadow: 0 8px 24px #0f1c1333; }
+.hero-download:hover { background: #fff8e6; }
+.quiet-link { display: inline-flex; align-items: center; gap: 7px; color: #efe9da; font-size: .93rem; padding-bottom: 2px; border-bottom: 1px solid #efe9da4d; transition: border-color .2s, color .2s; }
+.quiet-link:hover { color: #fff; border-color: #fff9; }
+.hero-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; list-style: none; margin: 22px 0 0; padding: 0; color: #cbd3c4; font-size: .78rem; }
+.hero-facts li { display: inline-flex; align-items: center; }
+.hero-facts li:not(:last-child)::after { content: ""; width: 3px; height: 3px; margin-inline: 14px; border-radius: 50%; background: #cbd3c466; }
+.hero-figure { width: 100%; max-width: 560px; justify-self: end; }
+.preview-frame {
+  position: relative; border-radius: 28px; padding: 26px 20px 16px;
+  background: linear-gradient(180deg,#ffffff10,#ffffff05);
+  border: 1px solid #ffffff1c;
+  box-shadow: 0 30px 60px #0d1a124d, inset 0 1px 0 #ffffff1a;
+}
+.preview-frame::before { content: ""; position: absolute; inset: 13px; border-radius: 20px; border: 1px dashed #ffffff12; pointer-events: none; }
+.stack { display: grid; isolation: isolate; padding: 10px 0 4px; pointer-events: none; }
+.stack-card {
+  display: block; grid-area: 1/1; width: 82%; margin: auto;
+  background: var(--cream); color: #24382a;
+  border: 1px solid #2230262b; border-radius: 14px;
+  box-shadow: 0 16px 34px #0d1a1240;
+  transition: transform .55s var(--ease);
+}
+.stack [data-depth="0"] { z-index: 3; transform: translate3d(5%,18px,0) rotate(-1.5deg); }
+.stack [data-depth="1"] { z-index: 2; transform: translate3d(-6%,-6px,0) rotate(4deg); }
+.stack [data-depth="2"] { z-index: 1; transform: translate3d(-10%,-18px,0) rotate(-5deg); }
+.hero-figure figcaption { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 16px; }
+.preview-note { color: #c4cbbc; font-size: .72rem; letter-spacing: .04em; }
+.switch { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 3px; border-radius: 99px; background: var(--switch-bg, #ffffffa6); border: 1px solid #22302612; }
+.switch button { padding: 5px 12px; border-radius: 99px; border: 0; min-height: 38px; background: transparent; font-size: .85rem; white-space: nowrap; transition: background .2s, color .2s; }
+.switch button[aria-pressed="true"] { background: var(--switch-active, var(--pine)); color: var(--switch-text, #fdfaf1); }
+.hero .switch { --switch-bg: #13241ae6; --switch-active: #f2e7c9; --switch-text: #21382b; border-color: #ffffff14; }
 
-.enhanced .stories::after { content: ""; display: block; height: calc(var(--step) * var(--transitions)); }
-.enhanced .stage { position: sticky; top: var(--header); height: var(--screen); isolation: isolate; overflow: clip; background: #e7ebdb; }
-.enhanced .story { position: absolute; inset: 0; visibility: hidden; }
-.enhanced .story[data-visible] { visibility: visible; }
-.enhanced .story-inner { height: 100%; min-height: 0; padding-bottom: calc(var(--dock) + 10px); }
-.enhanced .chapter-nav { display: flex; gap: 4px; justify-content: center; position: absolute; z-index: 5; bottom: 7px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 18px); padding: 3px 4px; border-radius: 30px; background: #f7f5ec; border: 1px solid #22382a24; box-shadow: 0 3px 10px #162b1d18; color: var(--pine); }
-.chapter-nav a { font-size: .875rem; white-space: nowrap; line-height: 1.25; padding: 7px 11px; border-radius: 40px; }
-.chapter-nav a[aria-current="step"] { background: var(--pine); color: white; }
-.story-stop { position: absolute; top: calc(var(--step) * var(--index)); width: 1px; height: 1px; pointer-events: none; }
-
-@media(max-width: 680px) {
-  :root { --header: 56px; }
-  .wrap { width: calc(100% - 32px); }
-  .top .pill { min-height: 36px; font-size: .875rem; padding-inline: 14px; }
-  .brand { font-size: 1.05rem; }
-  .brand img { width: 31px; }
-  .hero .wrap { grid-template-columns: 1fr; gap: 0; align-content: space-evenly; padding-block: 27px 20px; }
-  .hero::after { background: linear-gradient(160deg,#172619ed,#1927189c 58%,#15201228); }
-  h1 { margin-block: 9px 12px; }
-  .hero .pill { margin-top: 13px; }
-  .hero-figure { width: min(84%,360px); justify-self: center; padding-top: 1svh; }
-  .stack { padding-block: 25px 38px; }
-  .switch button { min-height: 44px; }
-  .chapter-nav a { display: grid; place-items: center; min-height: 44px; }
-  .stories { --dock: 62px; }
-  .stack-card { width: 78%; border-radius: 10px; }
-  .story-inner { width: calc(100% - 32px); }
-  .story h2 { font-size: clamp(1.88rem,7.1vw,3.5rem); }
-  .cloth { border-radius: 15px; }
-  .shot { border-radius: 10px; }
-  .fabric-stage { height: min(100%,44svh); min-height: 0; }
-  .material-overlay { width: 79%; }
-  .folder-interaction { width: min(100%,49svh); }
-  .usage-stage { grid-template-columns: 1fr; width: min(100%,47svh); gap: 9px; }
-  .usage-stage .reel { width: 88%; justify-self: end; }
-  .usage-record { gap: 5px; }
-  .control-art { gap: 6px; }
-  .chapter-nav a { padding-inline: clamp(6px,2.3vw,11px); }
-}
-@media(max-width: 355px), (max-height: 620px) {
-  .story-inner { padding-top: 15px; gap: 8px; }
-  .sample-switch button { padding-inline: 7px; }
-  .sample-switch .fabric { width: 15px; height: 15px; }
-  .hero-figure { width: min(81%,300px); }
-  .usage-stage { width: min(100%,43svh); }
-}
-@media(max-height: 519px) {
-  .story-inner { min-height: 0; padding-block: 22px; }
-  .art { min-height: 220px; }
-  .fabric-stage { min-height: 170px; }
-}
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
-}
-
-/* Shared surfaces for the live interface illustrations. */
-.web-card, .folder-summary, .stack-card {
-  background: #fbfaf3;
-  color: #24382a;
-  border: 1px solid #203c2820;
-}
-.web-card, .folder-summary { border-radius: 15px; }
-.web-card small, .folder-summary small { display: block; color: #546555; }
-.material-card, .folder-summary, .usage-item {
-  display: flex;
-  align-items: center;
-  text-align: left;
-  gap: clamp(8px,1.6vw,16px);
-  padding: clamp(8px,1.6vw,16px);
-}
-.material-card > .fabric, .usage-item > .fabric {
-  width: clamp(39px,7vw,75px);
-  aspect-ratio: 1;
-  flex: none;
-  border-radius: 9px;
-}
-.material-info { display: grid; gap: 1px; }
-.material-remaining, .material-id { font-size: clamp(.75rem,1.4vw,.94rem); }
-.material-card strong { font-size: clamp(.875rem,1.7vw,1.1rem); }
-.shot[data-material] { background: #fbfaf3; }
-.shot[data-material] .web-card { border: 0; }
-.stack-card { padding: 7px; color: #24382a; }
-.stack-card .material-card, .stack-card .folder-summary { border: 0; }
-.stack-card .folder-summary { padding-block: 5px; }
-.stack-card .folder-summary small { font-size: .75rem; }
-.search-field, .filter-preview { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-.search-preview { padding: 12px; }
-.search-field { background: #e9ede4; padding: 7px 9px; border-radius: 8px; font-size: .8rem; }
-.search-icon { width: 11px; height: 11px; border: 1.5px solid currentColor; border-radius: 50%; position: relative; margin-right: 3px; }
-.search-icon::after { content: ""; position: absolute; width: 5px; height: 1.5px; background: currentColor; transform: rotate(45deg); right: -4px; bottom: -2px; }
-.filter-preview { margin-top: 8px; }
-.filter-preview span, .status, .folder-count { border-radius: 20px; background: #e7eddf; padding: 3px 8px; font-size: .8rem; }
-.filter-preview span:first-child { background: #345541; color: white; }
-.folder-summary { min-height: 80px; }
-.folder-count { align-self: flex-start; margin-left: auto; }
-.folder-icon { position: relative; display: inline-block; flex: none; width: 27px; height: 18px; border-radius: 3px; background: #64816a; }
-.folder-icon::before { content: ""; position: absolute; width: 12px; height: 6px; top: -3px; left: 0; border-radius: 3px; background: inherit; }
-.folder-items { display: grid; gap: 8px; margin: 9px 0 0 13px; padding-left: 9px; border-left: 2px solid #6a8570; }
-.folder-trigger::after { bottom: 9px; }
-.work-card { padding: clamp(14px,3vw,28px); }
-.work-heading, .progress-label, .work-stages, .materials-list li, .usage-values div { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.progress-label { margin-top: 13px; }
-progress { width: 100%; height: 12px; accent-color: #507055; }
-.work-stages { margin-top: 8px; font-size: .875rem; }
-.metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin: 0 0 13px; text-align: center; }
-.metrics div { background: #edf0e8; padding: 6px 3px; border-radius: 9px; }
-.metrics dt { font-size: .75rem; }
-.metrics dd, .usage-values dd { margin: 0; font-weight: 650; }
-.materials-list { margin: 5px 0 0; padding: 0; list-style: none; font-size: .875rem; }
-.materials-list li + li { border-top: 1px solid #253a2524; }
-.materials-list li { padding: 4px 0; }
-.usage-values { margin: 0; padding: 9px 12px; font-size: .875rem; }
-.usage-values > div + div { margin-top: 3px; }
-.usage-item strong { font-size: .875rem; }
-.usage-item > .fabric { width: 42px; }
-@media(max-width: 355px) {
-  .usage-stage .reel { width: 100%; }
-  .usage-record { gap: 3px; }
-  .usage-item { padding-block: 5px; }
-}
-
-/* Patterns use CSS layers so the same swatch scales from a button to the hero. */
+/* —— 首屏织物 —— */
 .fabric {
   --thread: repeating-linear-gradient(0deg, #fff1 0 1px, #18251b14 1px 2px, transparent 2px 4px),
             repeating-linear-gradient(90deg, #fff1 0 1px, #18251b14 1px 2px, transparent 2px 4px);
@@ -264,107 +160,324 @@ progress { width: 100%; height: 12px; accent-color: #507055; }
   background: var(--thread), var(--pattern), var(--cloth-color);
 }
 .sample-switch .fabric { --check: 3px; }
-.hero-fabrics {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 76% 36%, #6c795e, #29392d 68%);
-}
-.hero-fabrics .fabric {
-  position: absolute;
-  width: 86%;
-  height: 72%;
-  border-radius: 20px 52px 24px 58px;
-  box-shadow: 7px 17px 45px #101a13b0, inset 0 2px 1px #fff3;
-}
-.hero-fabrics .fabric-gingham {
-  --check: 20px;
-  --fold: linear-gradient(118deg, #182b165e 30%, transparent 48%, #fff4 54%, #19281990 79%);
-  left: 18%;
-  top: -39%;
-  transform: rotate(-18deg);
-}
-.fabric-sage {
-  --cloth-color: #78856b;
-  --fold: linear-gradient(168deg, #20351b70 9%, #e6edcb21 28%, #26342668 39%, #f8f3da37 53%, #10261485 75%, #9fae8b4d);
-  right: -16%;
-  top: 16%;
-  transform: rotate(-17deg);
-}
-.fabric-clay {
-  --cloth-color: #92664d;
-  --fold: linear-gradient(174deg, #f6dcc25c, #4d30245d 23%, #e6b48355 33%, #2c211962 68%);
-  right: -10%;
-  bottom: -52%;
-  transform: rotate(10deg);
-}
+.sample-switch button { display: flex; align-items: center; gap: 7px; }
+.sample-switch .fabric { width: 18px; height: 18px; flex: none; border-radius: 50%; }
+.hero-fabrics { position: absolute; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(ellipse at 74% 32%, #5d7257, #223527 64%, #18281c 100%); }
+.hero-fabrics .fabric { position: absolute; width: 82%; height: 74%; border-radius: 20px 52px 24px 58px; box-shadow: 7px 17px 45px #101a13b0, inset 0 2px 1px #fff3; }
+.hero-fabrics .fabric-gingham { --check: 20px; --fold: linear-gradient(118deg, #182b165e 30%, transparent 48%, #fff4 54%, #19281990 79%); left: 16%; top: -40%; transform: rotate(-18deg); opacity: .92; }
+.fabric-sage { --cloth-color: #78856b; --fold: linear-gradient(168deg, #20351b70 9%, #e6edcb21 28%, #26342668 39%, #f8f3da37 53%, #10261485 75%, #9fae8b4d); right: -15%; top: 14%; transform: rotate(-16deg); }
+.fabric-clay { --cloth-color: #92664d; --fold: linear-gradient(174deg, #f6dcc25c, #4d30245d 23%, #e6b48355 33%, #2c211962 68%); right: -9%; bottom: -58%; transform: rotate(10deg); opacity: .72; }
 
-.hero-preview-label { padding: 1px 7px 4px; font-size: .875rem; font-weight: 650; color: #4a6450; }
-.hero-record { padding: 9px; border: 0; font-size: .875rem; }
+/* —— 演示卡片（首屏与章节共用） —— */
+.web-card, .folder-summary { background: var(--cream); color: #24382a; border: 1px solid #22302620; border-radius: 14px; }
+.web-card small, .folder-summary small { display: block; color: #546555; }
+.material-card, .folder-summary { display: flex; align-items: center; text-align: left; gap: clamp(8px,1.6vw,14px); padding: clamp(9px,1.5vw,14px); }
+.material-card > .fabric { width: clamp(42px,6.6vw,64px); aspect-ratio: 1; flex: none; border-radius: 9px; }
+.material-info { display: grid; gap: 1px; min-width: 0; }
+.material-remaining, .material-id { font-size: clamp(.75rem,1.35vw,.9rem); }
+.material-card strong { font-size: clamp(.9rem,1.7vw,1.05rem); }
+.hero-preview-label { padding: 1px 7px 5px; font-size: .8rem; font-weight: 650; color: #4a6450; }
+.hero-record { padding: 10px; border: 0; font-size: .85rem; box-shadow: none; background: transparent; }
 .hero-record .progress-label { margin-top: 6px; }
 .hero-record small { white-space: nowrap; }
-#cloth { inset: 0; }
+.stack-card { padding: 8px; color: #24382a; }
+.stack-card .material-card { border: 0; padding-block: 4px; }
+.work-heading, .progress-label, .work-stages, .materials-list li, .usage-values div { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.progress-label { margin-top: 12px; }
+progress { width: 100%; height: 8px; border: 0; border-radius: 99px; accent-color: #507055; }
+.work-stages { margin-top: 8px; font-size: .875rem; }
+.metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin: 0 0 13px; text-align: center; }
+.metrics div { background: #edf0e8; padding: 7px 3px; border-radius: 9px; }
+.metrics dt { font-size: .74rem; color: #546555; }
+.metrics dd, .usage-values dd { margin: 0; font-weight: 650; }
+.materials-list { margin: 5px 0 0; padding: 0; list-style: none; font-size: .875rem; }
+.materials-list li + li { border-top: 1px solid #253a2524; }
+.materials-list li { padding: 5px 0; }
+.status, .folder-count { border-radius: 99px; background: #e7eddf; padding: 3px 8px; font-size: .76rem; white-space: nowrap; }
 
+/* —— 功能速览 —— */
+.features { padding: clamp(54px,7.5vw,92px) 0 10px; }
+.features-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 30px; }
+.features-head h2 { font-size: clamp(1.8rem,3.3vw,2.55rem); line-height: 1.2; }
+.features-head p { max-width: 31em; color: var(--muted); font-size: .95rem; }
+.feature-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
+.feature-card {
+  display: flex; flex-direction: column; gap: 10px; padding: 20px 19px 18px;
+  border: 1px solid #22302618; border-radius: 18px; background: #fbf8ef;
+  transition: transform .3s var(--ease), border-color .3s, box-shadow .3s;
+}
+.feature-card:hover { transform: translateY(-3px); border-color: #24402f42; box-shadow: 0 12px 26px #1b2f2314; }
+.feature-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--sage); color: #2c4a35; }
+.feature-icon svg { width: 22px; height: 22px; }
+.feature-card strong { font-size: 1rem; font-weight: 650; }
+.feature-card span:last-child { color: var(--muted); font-size: .84rem; line-height: 1.6; }
+.feature-more { display: inline-flex; align-items: center; gap: 4px; color: var(--pine); font-size: .8rem; font-weight: 650; margin-top: 2px; }
+.feature-more::after { content: "→"; transition: transform .25s var(--ease); }
+.feature-card:hover .feature-more::after { transform: translateX(3px); }
 
-.app-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: center; align-items: stretch; gap: clamp(6px,2vw,20px); max-width: 850px; margin-inline: auto; }
-.app-preview { width: 100%; min-width: 0; padding: clamp(6px,1.7vw,16px); border: 1px solid #31463325; border-radius: 16px; background: #efeee5; color: #263a2c; box-shadow: 0 8px 22px #17282021; }
-.app-preview h3 { margin: 1px 0 8px; text-align: center; font-size: clamp(.95rem,2.2vw,1.35rem); }
-.app-preview h4 { margin: 4px 0; font-size: inherit; }
-.app-preview-card { padding: clamp(4px,1.3vw,12px); margin-top: 6px; background: #fffef8; border-radius: 9px; font-size: clamp(.68rem,1.5vw,.94rem); }
+/* —— 滚动章节 —— */
+.stories { position: relative; --dock: 48px; margin-top: clamp(34px,5vw,56px); }
+.story { --scene: #e7ebdb; --accent: #3a543b; --thread: #00000007; position: relative; background-color: var(--scene); color: var(--ink); }
+.story::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: repeating-linear-gradient(0deg, var(--thread) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, var(--thread) 0 1px, transparent 1px 4px); }
+.story-usage { --scene: #263b31; --accent: #e2d9b8; --thread: #ffffff0a; color: #f8f3e6; }
+.story-works { --scene: #f0e4d2; --accent: #8a5a41; }
+.story-library { --scene: #e7e7d3; --accent: #48614b; }
+.story-quilt { --scene: #ece9dc; --accent: #48614b; }
+.story-folders { --scene: #dfe8e1; --accent: #315b50; }
+.story-inner { position: relative; min-height: var(--screen); display: grid; grid-template-rows: auto minmax(0,1fr); gap: clamp(12px,2.6svh,30px); width: min(calc(100% - 64px), 1100px); margin: auto; padding: clamp(22px,4.6svh,50px) 0 24px; }
+.story-copy { text-align: center; }
+.chapter-meta { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 6px; }
+.chapter-index { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid currentColor; opacity: .55; font-size: .7rem; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.story .eyebrow { color: var(--accent); }
+.story h2 { font-size: clamp(2.05rem,5.1vw,4.2rem); line-height: 1.15; margin: 5px 0 8px; font-weight: 600; text-wrap: balance; }
+.story-copy p { max-width: 36em; margin-inline: auto; font-size: clamp(.98rem,1.6vw,1.08rem); line-height: 1.75; opacity: .86; }
+.art { position: relative; align-self: stretch; min-height: 0; width: 100%; display: grid; place-items: center; }
+.art.has-note { align-content: center; grid-auto-rows: min-content; gap: 18px; }
+.art.has-note .art-note { margin-top: 0; }
+.shot { width: 100%; height: auto; border-radius: 15px; box-shadow: 0 12px 30px #25332826; }
+.art-note { margin-top: 10px; color: var(--muted); font-size: .78rem; text-align: center; }
+.story-usage .art-note { color: #cfd6c7; }
+
+/* 用料与成本 */
+.app-pair { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: center; align-items: stretch; gap: clamp(10px,2vw,22px); max-width: 920px; width: 100%; margin-inline: auto; }
+.app-pair::after {
+  content: "→"; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: #ece2c9; color: #2a4433; font-size: 1rem; box-shadow: 0 4px 12px #17282026;
+}
+.app-pair > article { min-width: 0; }
+.app-preview { width: 100%; min-width: 0; padding: clamp(10px,1.7vw,18px); border: 1px solid #31463325; border-radius: 18px; background: #efeee5; color: #263a2c; box-shadow: 0 10px 26px #17282021; }
+.story-usage .app-preview { background: #f2f1e8; }
+.app-preview h3 { margin: 1px 0 10px; text-align: center; font-size: clamp(1rem,2vw,1.3rem); }
+.app-preview h4 { margin: 6px 0 4px; font-size: inherit; }
+.app-preview-card { padding: clamp(8px,1.3vw,12px); margin-top: 7px; background: #fffef8; border: 1px solid #2230260f; border-radius: 10px; font-size: clamp(.74rem,1.5vw,.92rem); }
 .app-preview-card small { color: #536653; display: block; }
 .app-row, .app-material { display: flex; align-items: center; justify-content: space-between; gap: 3px 7px; flex-wrap: wrap; padding-block: 2px; }
 .app-material { justify-content: flex-start; flex-wrap: nowrap; }
-.app-material .fabric { width: clamp(18px,3vw,33px); aspect-ratio: 1; border-radius: 4px; flex: none; }
-.app-metrics { margin: 3px 0 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px; }
-.app-metrics > div { padding: 3px 2px; text-align: center; background: #f3f3eb; border-radius: 4px; }
+.app-material .fabric { width: clamp(20px,3vw,30px); aspect-ratio: 1; border-radius: 4px; flex: none; }
+.app-metrics { margin: 4px 0 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+.app-metrics > div { padding: 5px 2px; text-align: center; background: #f3f3eb; border-radius: 6px; }
 .app-metrics dd { margin: 0; font-weight: 700; }
-.app-preview .cost-match { background: #dfebd6; color: #25482d; border-radius: 5px; }
-.app-row.cost-match { padding-inline: 3px; }
+.app-preview .cost-match, .cost-match { background: #dfebd6; color: #25482d; border-radius: 6px; }
+.app-row.cost-match { padding-inline: 4px; }
 
-.story:has(#quilt-title) { --scene: #e9e9d9; --accent: #48614b; }
-.quilt-window { width: min(100%, 530px); background: #f8f6ec; color: #304735; border: 1px solid #63796243; border-radius: 17px; overflow: hidden; box-shadow: 0 13px 25px #2c402819; }
-.quilt-window figcaption { text-align: center; background: #e1e9db; padding: 6px; font-size: .875rem; font-weight: 650; }
-.quilt-design { display: grid; place-items: center; padding: clamp(8px, 2svh, 18px); background: radial-gradient(ellipse, #f6f2e4, #e6e4d8); }
+/* 作品与复记 */
+.control-art { grid-template-rows: auto auto; align-content: center; gap: 18px; }
+.reel { width: min(100%, 700px); position: relative; display: grid; align-items: center; justify-items: center; }
+.reel > [data-frame] { width: 100%; grid-area: 1/1; opacity: 0; transform: translateX(10px); pointer-events: none; }
+.reel > [data-frame][data-active] { opacity: 1; transform: none; }
+.work-card { padding: clamp(16px,3vw,28px); }
+.work-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #253a2524; font-size: 1.02rem; }
+.work-title small { color: #546555; font-weight: 400; }
+
+/* DIY 布样 */
+.fabric-art { grid-template-rows: minmax(0,1fr) auto; gap: clamp(9px,2svh,20px); }
+.fabric-stage { width: min(100%,790px); height: 100%; min-height: min(36svh,300px); position: relative; }
+.cloth { position: absolute; inset: 0 9% 9% 0; border-radius: 23px; overflow: hidden; background: #65785b; box-shadow: 0 14px 30px #20352530; }
+.cloth > .fabric { position: absolute; inset: 0; opacity: 0; transform: scale(1.045); transition: opacity .32s, transform .45s var(--ease); }
+.cloth > .fabric[data-active] { opacity: 1; transform: none; }
+
+/* 拼布 */
+.quilt-pair { display: grid; grid-template-columns: minmax(0,236px) minmax(0,1fr); align-items: center; gap: clamp(12px,2.4vw,26px); width: min(100%, 900px); }
+.quilt-window { width: 100%; background: #f8f6ec; color: #304735; border: 1px solid #63796243; border-radius: 17px; overflow: hidden; box-shadow: 0 13px 25px #2c402819; }
+.quilt-phone { width: 100%; justify-self: end; border-radius: 26px; border: 5px solid #2b3b2f; box-shadow: 0 16px 30px #2c402833; }
+.quilt-window figcaption { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 6px 9px; text-align: center; background: #e1e9db; font-size: .8rem; font-weight: 650; }
+.quilt-window figcaption span { border-radius: 99px; padding: 2px 8px; background: #41604b; color: #fffdef; font-size: .68rem; white-space: nowrap; font-weight: 500; }
+.quilt-design { display: grid; place-items: center; padding: clamp(8px,2svh,18px); background: radial-gradient(ellipse, #f6f2e4, #e6e4d8); }
 .quilt-sample {
   --base: #e8dec4; --color: #587261; --warm: #b69261; --binding: #354f3e;
-  display: grid; grid-template-columns: repeat(4,1fr); width: min(100%, 28svh, 210px); aspect-ratio: 1;
+  display: grid; grid-template-columns: repeat(4,1fr); width: min(100%, 26svh, 210px); aspect-ratio: 1;
   background: var(--binding); border: 4px solid var(--binding); border-radius: 4px; box-shadow: 3px 7px 12px #45372430;
 }
-.quilt-patch {
-  background: repeating-linear-gradient(90deg,#fff2 0 1px, transparent 1px 3px), repeating-linear-gradient(0deg,#18251b20 0 1px,transparent 1px 3px), var(--patch, var(--base));
-  border: 1px dashed #534f3b59;
-}
+.quilt-patch { background: repeating-linear-gradient(90deg,#fff2 0 1px, transparent 1px 3px), repeating-linear-gradient(0deg,#18251b20 0 1px,transparent 1px 3px), var(--patch, var(--base)); border: 1px dashed #534f3b59; }
 .patch-left { --patch: linear-gradient(135deg,var(--base) 50%,var(--color) 50%); }
 .patch-right { --patch: linear-gradient(225deg,var(--base) 50%,var(--color) 50%); }
 .patch-bottom { --patch: linear-gradient(135deg,var(--base) 50%,var(--color) 50%); }
 .patch-top { --patch: linear-gradient(315deg,var(--base) 50%,var(--color) 50%); }
 .patch-warm { --patch: var(--warm); }
-@media (max-height: 660px) {
-  .quilt-sample { width: min(100%, 22svh, 160px); }
-  .quilt-art { gap: 4px; }
-  .quilt-design { padding-block: 6px; }
-}
-
-.quilt-device-preview { width: min(100%, 530px); }
-.quilt-device-preview > .quilt-phone { width: min(100%, 236px); }
-.quilt-window figcaption { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding-inline: 9px; }
-.quilt-window figcaption span { border-radius: 20px; padding: 2px 8px; background: #41604b; color: #fffdef; font-size: .72rem; white-space: nowrap; }
-.quilt-phone-tools { padding: 7px 5px; display: flex; justify-content: space-evenly; gap: 4px; font-size: .75rem; }
+.quilt-phone-tools { padding: 8px 5px; display: flex; justify-content: space-evenly; gap: 4px; font-size: .72rem; }
 .quilt-phone-tools b { color: #3b694d; }
-.quilt-workspace { display: grid; grid-template-columns: max-content minmax(0,1fr) max-content; min-height: 142px; }
+.quilt-workspace { display: grid; grid-template-columns: max-content minmax(0,1fr) max-content; min-height: 150px; }
 .quilt-workspace .quilt-design { padding-inline: 6px; }
-.quilt-panel { display: flex; flex-direction: column; gap: 7px; padding: 8px clamp(4px,1.1vw,12px); font-size: clamp(.64rem,1.6vw,.87rem); border: 1px solid #d7dfd2; }
+.quilt-panel { display: flex; flex-direction: column; gap: 7px; padding: 9px clamp(4px,1.1vw,12px); font-size: clamp(.64rem,1.5vw,.84rem); border: 1px solid #d7dfd2; }
 .quilt-panel span { padding: 2px 4px; border-radius: 4px; background: #ecf0e6; }
+.quilt-window figcaption::before { content: "● ● ●"; letter-spacing: 2px; color: #8ca089; font-size: .6rem; font-weight: 400; }
+.quilt-phone figcaption::before { display: none; }
+
+/* 文件夹 */
+.folder-interaction { position: relative; width: min(100%, 640px); align-self: center; padding-top: 26px; }
+.folder-interaction::before, .folder-interaction::after { content: ""; position: absolute; left: 6%; right: 6%; height: 92px; border-radius: 14px; background: var(--cream); border: 1px solid #2230261c; }
+.folder-interaction::before { top: 10px; transform: scale(.96); opacity: .55; }
+.folder-interaction::after { top: -2px; transform: scale(.92); opacity: .3; }
+.folder-trigger { position: relative; z-index: 1; display: block; width: 100%; padding: 0; border: 0; background: transparent; border-radius: 15px; }
+.folder-trigger::after { content: "展开"; position: absolute; right: 4%; bottom: 12%; border-radius: 99px; padding: 3px 11px; background: var(--pine); color: #fdfaf1; font-size: .8rem; }
+.folder-trigger[aria-expanded="true"]::after { content: "收起"; }
+.folder-summary { min-height: 84px; box-shadow: 0 10px 22px #25332820; }
+.folder-icon { position: relative; display: inline-block; flex: none; width: 28px; height: 19px; border-radius: 3px; background: #64816a; }
+.folder-icon::before { content: ""; position: absolute; width: 12px; height: 6px; top: -3px; left: 0; border-radius: 3px; background: inherit; }
+.folder-count { align-self: flex-start; margin-left: auto; }
+.folder-contents { position: relative; z-index: 1; display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(-12px); transition: grid-template-rows .48s var(--ease), opacity .23s, transform .48s var(--ease); }
+.folder-contents[data-open] { grid-template-rows: 1fr; opacity: 1; transform: none; }
+.folder-contents > div { overflow: hidden; }
+.folder-items { display: grid; gap: 8px; margin: 10px 0 0 13px; padding-left: 10px; border-left: 2px solid #6a8570; }
+.folder-items .web-card { box-shadow: 0 4px 12px #25332814; }
+
+/* —— 数据与备份 —— */
+.trust { padding-block: clamp(54px,7vw,88px) 0; }
+.trust-panel {
+  display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(26px,4vw,52px);
+  padding: clamp(26px,4.4vw,52px); border: 1px solid #22302616; border-radius: 26px;
+  background: linear-gradient(145deg,#efe9d9,#f7f2e5);
+}
+.trust-panel h2 { font-size: clamp(1.65rem,3vw,2.35rem); line-height: 1.25; margin: 8px 0 12px; }
+.trust-copy p { color: var(--muted); font-size: .94rem; max-width: 30em; }
+.trust-copy p + p { margin-top: 8px; }
+.trust-points { list-style: none; padding: 0; display: grid; gap: 0; align-content: center; }
+.trust-points li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; padding: 13px 0; border-top: 1px solid #22302614; }
+.trust-points li:last-child { border-bottom: 1px solid #22302614; }
+.tick { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #dfe7d7; color: #2c4a35; font-size: .8rem; font-weight: 700; margin-top: 1px; }
+.trust-points strong { display: block; font-size: .94rem; margin-bottom: 1px; }
+.trust-points span:last-child { color: var(--muted); font-size: .82rem; line-height: 1.55; }
+
+/* —— Plus —— */
+#plus { padding-block: clamp(34px,5vw,52px) clamp(64px,8vw,104px); }
+.plus-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(26px,4vw,54px); padding: clamp(28px,4.6vw,56px); border-radius: 28px; background: radial-gradient(ellipse at 82% 18%, #33523d, #21382b 62%); color: #f4efdf; }
+.plus-panel::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 5px), repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 5px); }
+.plus-copy, .plus-side { position: relative; }
+.plus-panel .eyebrow { color: #d9c18c; }
+.plus-panel h2 { font-size: clamp(1.65rem,3.1vw,2.5rem); line-height: 1.22; margin: 8px 0 12px; }
+.plus-panel p { color: #d9dccd; font-size: .93rem; max-width: 30em; }
+.plus-note { margin-top: 10px; font-size: .82rem !important; color: #b9c2b1 !important; }
+.plus-side { display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.plus-benefits { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 14px; }
+.plus-benefits li { display: flex; align-items: baseline; gap: 8px; font-size: .86rem; color: #eae6d7; }
+.plus-benefits li::before { content: "✓"; flex: none; display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #e7d6a8; color: #21382b; font-size: .62rem; font-weight: 800; transform: translateY(1px); }
+.plus-cta { align-self: flex-start; background: #f2e7c9; color: #21382b; min-height: 46px; padding-inline: 22px; box-shadow: none; }
+.plus-cta:hover { background: #fff8e6; }
+.plus-small { font-size: .76rem !important; color: #aeb9a5 !important; }
+
+/* —— 页脚 —— */
+.site-foot { border-top: 1px solid #22302614; background: #f1ece0; padding: 42px 0 26px; }
+.foot-grid { display: grid; grid-template-columns: 1.3fr .7fr .7fr; gap: 30px; align-items: start; }
+.foot-brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1rem; }
+.foot-brand img { width: 30px; height: 30px; border-radius: 8px; }
+.foot-tag { margin-top: 10px; color: var(--muted); font-size: .83rem; max-width: 20em; }
+.foot-col h3 { margin: 2px 0 10px; font-size: .74rem; letter-spacing: .1em; color: #7b8276; font-weight: 700; }
+.foot-col a { display: block; padding: 3px 0; font-size: .86rem; color: #3d4a3f; }
+.foot-col a:hover { color: var(--pine); text-decoration: underline; }
+.foot-legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 30px; padding-top: 16px; border-top: 1px solid #22302612; color: #8a9084; font-size: .76rem; }
+
+/* —— 滚动章节模式 —— */
+.chapter-nav { display: none; }
+.enhanced .stories::after { content: ""; display: block; height: calc(var(--step) * var(--transitions)); }
+.enhanced .stage { position: sticky; top: var(--header); height: var(--screen); isolation: isolate; overflow: clip; background: #e7e8d8; }
+.enhanced .story { position: absolute; inset: 0; visibility: hidden; }
+.enhanced .story[data-visible] { visibility: visible; }
+.enhanced .story-inner { height: 100%; min-height: 0; padding-bottom: calc(var(--dock) + 10px); }
+.enhanced .chapter-nav {
+  display: flex; gap: 4px; justify-content: center; position: absolute; z-index: 5; bottom: 7px; left: 50%;
+  transform: translateX(-50%); width: max-content; max-width: calc(100% - 18px); padding: 3px 4px;
+  border-radius: 99px; background: #f7f3e8ee; border: 1px solid #22382a24; box-shadow: 0 3px 10px #162b1d18; color: var(--pine);
+}
+.chapter-nav a { font-size: .8rem; white-space: nowrap; line-height: 1.25; padding: 7px 12px; border-radius: 99px; }
+.chapter-nav a[aria-current="step"] { background: var(--pine); color: #fdfaf1; }
+.story-stop { position: absolute; top: calc(var(--step) * var(--index)); width: 1px; height: 1px; pointer-events: none; }
+
+@media(max-width: 980px) {
+  .hero .wrap { grid-template-columns: 1fr 1fr; gap: 30px; }
+  .feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .quilt-pair { grid-template-columns: minmax(0,210px) minmax(0,1fr); }
+}
+@media(max-width: 760px) {
+  :root { --header: 56px; }
+  .wrap { width: calc(100% - 32px); }
+  .brand img { width: 30px; height: 30px; }
+  .brand { font-size: 1rem; }
+  .top-link { display: none; }
+  .top-download { min-height: 38px; padding-inline: 13px; font-size: .82rem; }
+  .label-long { display: none; }
+  .label-short { display: inline; }
+  .plus-link { min-height: 36px; padding-inline: 10px; font-size: .82rem; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 18px; align-content: center; padding-block: 30px 26px; }
+  .hero::after { background: linear-gradient(165deg,#16241aee 0%,#19281c9c 58%,#16241a30 100%); }
+  h1 { margin-top: 13px; }
+  .hero-lead { margin-top: 14px; font-size: .98rem; }
+  .hero-actions { margin-top: 20px; gap: 16px; }
+  .hero-download { min-height: 46px; font-size: .95rem; }
+  .hero-facts { margin-top: 16px; }
+  .hero-figure { width: min(100%, 430px); justify-self: center; }
+  .preview-frame { padding: 20px 14px 12px; border-radius: 22px; }
+  .stack-card { width: 88%; }
+  .stack [data-depth="0"] { transform: translate3d(0,16px,0) rotate(-1.5deg); }
+  .stack [data-depth="1"] { transform: translate3d(-5%,-6px,0) rotate(4deg); }
+  .stack [data-depth="2"] { transform: translate3d(-9%,-16px,0) rotate(-5deg); }
+  .switch button { min-height: 44px; }
+  .features-head { align-items: flex-start; }
+  .feature-grid { gap: 10px; }
+  .feature-card { padding: 16px 14px; gap: 8px; }
+  .feature-icon { width: 38px; height: 38px; }
+  .stories { --dock: 62px; }
+  .story-inner { width: calc(100% - 32px); }
+  .chapter-index { width: 27px; height: 27px; }
+  .story h2 { font-size: clamp(1.9rem,7.1vw,3.4rem); }
+  .app-pair { gap: 10px; }
+  .app-pair::after { display: none; }
+  .app-preview { padding: 10px; border-radius: 13px; }
+  .app-preview-card { padding: 8px; font-size: .72rem; }
+  .cloth { border-radius: 15px; }
+  .shot { border-radius: 10px; }
+  .fabric-stage { height: min(100%,44svh); min-height: 0; }
+  .quilt-pair { grid-template-columns: 1fr; width: min(100%, 420px); gap: 10px; }
+  .quilt-phone { display: none; }
+  .quilt-sample { width: min(100%, 24svh, 190px); }
+  .folder-interaction { width: min(100%, 520px); }
+  .trust-panel { grid-template-columns: 1fr; gap: 20px; }
+  .plus-panel { grid-template-columns: 1fr; gap: 22px; }
+  .plus-benefits { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-grid > div:first-child { grid-column: 1 / -1; }
+  .chapter-nav a { padding-inline: clamp(7px,2.3vw,12px); }
+}
+@media(max-width: 430px) {
+  .brand-full { display: none; }
+  .brand-short { display: inline; }
+  .feature-grid { grid-template-columns: 1fr 1fr; }
+  .feature-card span:last-child { font-size: .8rem; }
+  .plus-benefits { grid-template-columns: 1fr; }
+}
+@media(max-width: 355px), (max-height: 620px) {
+  .story-inner { padding-top: 15px; gap: 8px; }
+  .sample-switch button { padding-inline: 7px; }
+  .sample-switch .fabric { width: 15px; height: 15px; }
+  .hero-figure { width: min(100%, 330px); }
+  .feature-grid { grid-template-columns: 1fr; }
+}
+@media(max-height: 519px) {
+  .story-inner { min-height: 0; padding-block: 22px; }
+  .art { min-height: 220px; }
+  .fabric-stage { min-height: 170px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="data:image/png;base64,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" alt="">织记·自然</a>
+    <a class="brand" href="#top" aria-label="织记·自然 首页">
+      <img src="app-icon.png" alt="" width="34" height="34">
+      <span class="brand-full">织记·自然</span>
+      <span class="brand-short">织记</span>
+    </a>
     <nav class="top-links" aria-label="织记入口">
-      <a class="pill" href="downloads/">下载 Android 版</a>
-      <a class="account-avatar" href="plus/" aria-label="织记账号与 Plus" title="织记账号与 Plus"></a>
+      <a class="top-link" href="#features">功能</a>
+      <a class="pill top-download" href="downloads/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4"/><path d="M5 18.5h14"/></svg>
+        <span class="label-long">下载 Android 版</span><span class="label-short">下载</span>
+      </a>
+      <a class="plus-link" href="plus/"><span class="star" aria-hidden="true">★</span>Plus</a>
     </nav>
   </div>
 </header>
@@ -376,95 +489,156 @@ progress { width: 100%; height: 12px; accent-color: #507055; }
     <span class="fabric fabric-clay"></span>
   </div>
   <div class="wrap">
-    <div>
-      <div class="eyebrow">手作材料收纳</div>
+    <div class="hero-copy">
+      <div class="hero-badge"><span class="dot" aria-hidden="true"></span>本地优先 · 手作材料管理</div>
       <h1 id="heading">每一块布<br><span>都有记录</span></h1>
-      <p>整理布料、辅料和纸样，记录制作进度和每一次用料。</p>
-      <a class="pill" href="#usage">看看使用记录</a>
+      <p class="hero-lead"><span>布料、纸样、物品与作品成本，</span><span>都收在一部手机里，离线可用。</span></p>
+      <div class="hero-actions">
+        <a class="pill hero-download" href="downloads/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4"/><path d="M5 18.5h14"/></svg>
+          下载 Android 版
+        </a>
+        <a class="quiet-link" href="#features">先看看能做什么 <span aria-hidden="true">↓</span></a>
+      </div>
+      <ul class="hero-facts">
+        <li>Android 8.0+</li>
+        <li id="hero-version" hidden>最新版</li>
+        <li>无需注册</li>
+      </ul>
     </div>
     <figure class="hero-figure">
-      <div class="stack" id="preview-stack">
-        <div class="stack-card" data-depth="0">
-          <div class="hero-preview-label">手作库</div>
-          <div data-material="主卡"></div>
-        </div>
-        <div class="stack-card" data-depth="1" aria-hidden="true">
-          <div class="hero-preview-label">我的作品</div>
-          <div class="web-card hero-record">
-            <div class="work-heading"><strong>春野手提包</strong><span class="status">进行中</span></div>
-            <div class="progress-label"><span>制作进度</span><strong>65%</strong></div>
-            <progress value="65" max="100" aria-label="制作进度">65%</progress>
+      <div class="preview-frame">
+        <div class="stack" id="preview-stack">
+          <div class="stack-card" data-depth="0">
+            <div class="hero-preview-label">手作库</div>
+            <div data-material="主卡"></div>
           </div>
-        </div>
-        <div class="stack-card" data-depth="2" aria-hidden="true">
-          <div class="hero-preview-label">使用记录</div>
-          <div class="web-card hero-record">
-            <div class="work-heading"><strong>春野手提包</strong><small>制作 3 件</small></div>
-            <div class="progress-label"><span>格纹布 1.5 米</span><strong>30 元</strong></div>
+          <div class="stack-card" data-depth="1" aria-hidden="true">
+            <div class="hero-preview-label">我的作品</div>
+            <div class="web-card hero-record">
+              <div class="work-heading"><strong>春野手提包</strong><span class="status">进行中</span></div>
+              <div class="progress-label"><span>制作进度</span><strong>65%</strong></div>
+              <progress value="65" max="100" aria-label="制作进度">65%</progress>
+            </div>
+          </div>
+          <div class="stack-card" data-depth="2" aria-hidden="true">
+            <div class="hero-preview-label">使用记录</div>
+            <div class="web-card hero-record">
+              <div class="work-heading"><strong>春野手提包</strong><small>制作 3 件</small></div>
+              <div class="progress-label"><span>格纹布 1.5 米</span><strong>30 元</strong></div>
+            </div>
           </div>
         </div>
       </div>
-      <figcaption><div class="switch" aria-label="切换首屏功能预览" role="group">
-        <button type="button" data-stack="0" aria-controls="preview-stack" aria-pressed="true">物料记录</button>
-        <button type="button" data-stack="1" aria-controls="preview-stack" aria-pressed="false">作品记录</button>
-        <button type="button" data-stack="2" aria-controls="preview-stack" aria-pressed="false">使用记录</button>
-      </div></figcaption>
+      <figcaption>
+        <div class="switch" aria-label="切换首屏功能预览" role="group">
+          <button type="button" data-stack="0" aria-controls="preview-stack" aria-pressed="true">物料记录</button>
+          <button type="button" data-stack="1" aria-controls="preview-stack" aria-pressed="false">作品记录</button>
+          <button type="button" data-stack="2" aria-controls="preview-stack" aria-pressed="false">使用记录</button>
+        </div>
+        <span class="preview-note">界面示意 · 演示数据</span>
+      </figcaption>
     </figure>
   </div>
 </section>
+
+<section class="features" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="features-head">
+      <div>
+        <div class="eyebrow" style="color:#7a8476">功能速览</div>
+        <h2 id="features-title">从一块布，到一件作品</h2>
+      </div>
+      <p>库存、用料、成本与设计都在同一条记录里。往下看，每一章都有可以点的界面示意。</p>
+    </div>
+    <div class="feature-grid">
+      <a class="feature-card" href="#usage">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8.5 12 4l8 4.5-8 4.5-8-4.5Z"/><path d="m4 12.5 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></svg></span>
+        <strong>库存与用量</strong>
+        <span>余量、用途，一眼看清。</span>
+        <span class="feature-more">查看用料</span>
+      </a>
+      <a class="feature-card" href="#works">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 4.5 3 2.5 3-2.5 4 3-2.5 3V20h-9V10.5L5 7.5l4-3Z"/><path d="M9.5 20v-5h5v5"/></svg></span>
+        <strong>作品与成本</strong>
+        <span>一次记录，自动算出单件成本。</span>
+        <span class="feature-more">查看复记</span>
+      </a>
+      <a class="feature-card" href="#library">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></svg></span>
+        <strong>DIY 与拼布</strong>
+        <span>配花色、排裁片，手机上完成。</span>
+        <span class="feature-more">查看设计</span>
+      </a>
+      <a class="feature-card" href="#folders">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h4l2 2h7A1.5 1.5 0 0 1 20 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-10Z"/><path d="M4 10.5h16"/></svg></span>
+        <strong>收纳与查找</strong>
+        <span>同款收进文件夹，余量各自保留。</span>
+        <span class="feature-more">查看收纳</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <div class="stories">
   <div class="stage">
-    <section class="story" id="usage" aria-labelledby="usage-title">
+    <section class="story story-usage" id="usage" aria-labelledby="usage-title">
       <div class="story-inner">
         <div class="story-copy">
-          <div class="eyebrow">物料 · 使用记录 · 作品</div>
+          <div class="chapter-meta"><span class="chapter-index" aria-hidden="true">01</span><span class="eyebrow">物料 · 使用记录 · 作品</span></div>
           <h2 id="usage-title">一笔用料，连起库存和作品成本。</h2>
-          <p>保存同一笔使用记录后，格纹布库存扣掉 1.5 米，这笔 30 元计入春野手提包的制作成本。</p>
+          <p>保存同一笔用料，格纹布库存扣掉 1.5 米，30 元计入作品成本。</p>
         </div>
-        <div class="art app-pair">
-          <article class="app-preview" aria-labelledby="usage-preview-title">
-            <h3 id="usage-preview-title">使用记录</h3>
-            <div class="app-preview-card">
-              <div class="app-row"><span>关联作品</span><strong>春野手提包</strong></div>
-              <div class="app-row cost-match"><span>本次成本</span><strong>30 元</strong></div>
-            </div>
-            <div class="app-preview-card">
-              <div class="app-row"><span>本次制作数量</span><strong>3 件</strong></div>
-              <h4>本次实际消耗</h4>
-              <div class="app-material"><span class="fabric fabric-gingham" aria-hidden="true"></span><strong>鼠尾草格纹布</strong></div>
-              <div class="app-row"><span>用量 1.5 米</span><small>剩余 3 米</small></div>
-            </div>
-          </article>
-          <article class="app-preview" aria-labelledby="work-preview-title">
-            <h3 id="work-preview-title">作品详情</h3>
-            <div class="app-preview-card">
-              <div class="app-row"><strong>春野手提包</strong><small>进行中</small></div>
-              <small>编号 ZP0001</small>
-              <progress value="65" max="100" aria-label="制作进度 65%"></progress>
-              <dl class="app-metrics"><div><dt>累计制作</dt><dd>3 件</dd></div><div class="cost-match"><dt>累计成本</dt><dd>30 元</dd></div></dl>
-            </div>
-            <div class="app-preview-card"><h4>物料关联</h4><div class="app-material"><span class="fabric fabric-gingham" aria-hidden="true"></span><div><strong>鼠尾草格纹布</strong><small>编号 BL0001</small></div></div></div>
-          </article>
+        <div class="art has-note">
+          <div class="app-pair">
+            <article class="app-preview" aria-labelledby="usage-preview-title">
+              <h3 id="usage-preview-title">使用记录</h3>
+              <div class="app-preview-card">
+                <div class="app-row"><span>关联作品</span><strong>春野手提包</strong></div>
+                <div class="app-row cost-match"><span>本次成本</span><strong>30 元</strong></div>
+              </div>
+              <div class="app-preview-card">
+                <div class="app-row"><span>本次制作数量</span><strong>3 件</strong></div>
+                <h4>本次实际消耗</h4>
+                <div class="app-material"><span class="fabric fabric-gingham" aria-hidden="true"></span><strong>鼠尾草格纹布</strong></div>
+                <div class="app-row"><span>用量 1.5 米</span><small>剩余 3 米</small></div>
+              </div>
+            </article>
+            <article class="app-preview" aria-labelledby="work-preview-title">
+              <h3 id="work-preview-title">作品详情</h3>
+              <div class="app-preview-card">
+                <div class="app-row"><strong>春野手提包</strong><small>进行中</small></div>
+                <small>编号 ZP0001</small>
+                <progress value="65" max="100" aria-label="制作进度 65%"></progress>
+                <dl class="app-metrics"><div><dt>累计制作</dt><dd>3 件</dd></div><div class="cost-match"><dt>累计成本</dt><dd>30 元</dd></div></dl>
+              </div>
+              <div class="app-preview-card"><h4>物料关联</h4><div class="app-material"><span class="fabric fabric-gingham" aria-hidden="true"></span><div><strong>鼠尾草格纹布</strong><small>编号 BL0001</small></div></div></div>
+            </article>
+          </div>
+          <p class="art-note">保存一笔用料，库存与作品成本同时更新。</p>
         </div>
       </div>
     </section>
-    <section class="story" id="works" aria-labelledby="works-title">
+
+    <section class="story story-works" id="works" aria-labelledby="works-title">
       <div class="story-inner">
         <div class="story-copy">
-          <div class="eyebrow">材料清单与快捷复记</div>
+          <div class="chapter-meta"><span class="chapter-index" aria-hidden="true">02</span><span class="eyebrow">材料清单与快捷复记</span></div>
           <h2 id="works-title">同一件作品，下次直接复记。</h2>
           <p>把这笔记录折算成单件用量，存进春野手提包的材料清单。下次再做，只需选作品和制作数量。</p>
         </div>
         <div class="art control-art" data-gallery>
           <div class="reel" id="work-preview">
             <div class="shot web-card work-card" data-frame="progress" aria-hidden="true">
-              <div class="work-heading"><strong>快捷复记</strong><span class="status">制作 3 件</span></div>
+              <div class="work-title"><strong>快捷复记</strong><small>春野手提包</small></div>
+              <div class="work-heading"><strong>制作 3 件</strong><span class="status">按清单</span></div>
               <ul class="materials-list"><li><span>每件格纹布</span><strong>0.5 米</strong></li><li><span>本次用量</span><strong>1.5 米</strong></li><li><span>本次用料成本</span><strong>30 元</strong></li></ul>
             </div>
             <div class="shot web-card work-card" data-frame="list" data-active>
-  <dl class="metrics"><div><dt>累计制作</dt><dd>3 件</dd></div><div><dt>累计成本</dt><dd>30 元</dd></div><div><dt>单件用料成本</dt><dd>10 元</dd></div></dl>
-  <strong>材料清单</strong><ul class="materials-list"><li><span>鼠尾草格纹布</span><span>0.5 米／件</span></li><li><span>手提包纸样</span><span>复用</span></li></ul>
-</div>
+              <div class="work-title"><strong>春野手提包</strong><small>编号 ZP0001</small></div>
+              <dl class="metrics"><div><dt>累计制作</dt><dd>3 件</dd></div><div><dt>累计成本</dt><dd>30 元</dd></div><div><dt>单件用料成本</dt><dd>10 元</dd></div></dl>
+              <strong>材料清单</strong><ul class="materials-list"><li><span>鼠尾草格纹布</span><span>0.5 米／件</span></li><li><span>手提包纸样</span><span>复用</span></li></ul>
+            </div>
           </div>
           <div class="switch" aria-label="查看作品详情" role="group">
             <button type="button" data-choice="list" aria-controls="work-preview" aria-pressed="true">成本与清单</button>
@@ -473,10 +647,11 @@ progress { width: 100%; height: 12px; accent-color: #507055; }
         </div>
       </div>
     </section>
-    <section class="story" id="library" aria-labelledby="library-title">
+
+    <section class="story story-library" id="library" aria-labelledby="library-title">
       <div class="story-inner">
         <div class="story-copy">
-          <div class="eyebrow">DIY 布料图案</div>
+          <div class="chapter-meta"><span class="chapter-index" aria-hidden="true">03</span><span class="eyebrow">DIY 布料图案</span></div>
           <h2 id="library-title">给下一块布试试花色。</h2>
           <p>从模板出发搭配图案和颜色。点选布样，看看格纹、点织和微花铺开的样子。</p>
         </div>
@@ -496,21 +671,22 @@ progress { width: 100%; height: 12px; accent-color: #507055; }
         </div>
       </div>
     </section>
-    <section class="story" id="quilt" aria-labelledby="quilt-title">
+
+    <section class="story story-quilt" id="quilt" aria-labelledby="quilt-title">
       <div class="story-inner">
         <div class="story-copy">
-          <div class="eyebrow">拼布 · 电脑工作台</div>
+          <div class="chapter-meta"><span class="chapter-index" aria-hidden="true">04</span><span class="eyebrow">拼布 · 电脑工作台</span></div>
           <h2 id="quilt-title">手机配布，电脑细调。</h2>
-          <p>在手机上搭配布料、调整裁片。同一局域网内，用电脑浏览器打开工作台，借助键鼠细调，保存后可回手机继续编辑。</p>
+          <p>在手机上搭配布料、调整裁片。同一局域网内，用电脑浏览器打开工作台，用鼠标细调，保存后回手机继续编辑。</p>
         </div>
-        <div class="art control-art quilt-art" data-gallery>
-          <div class="reel quilt-device-preview" id="quilt-design">
-            <figure class="quilt-window quilt-phone" data-frame="phone" data-active>
+        <div class="art control-art has-note">
+          <div class="quilt-pair">
+            <figure class="quilt-window quilt-phone">
               <figcaption>拼布编辑 <span>保存</span></figcaption>
               <div class="quilt-design"><div class="quilt-sample" role="img" aria-label="同一块拼布方案"></div></div>
               <div class="quilt-phone-tools"><b>拼片</b><span>接缝</span><span>贴布</span><span>绗线</span></div>
             </figure>
-            <figure class="quilt-window quilt-desktop" data-frame="desktop" aria-hidden="true">
+            <figure class="quilt-window quilt-desktop">
               <figcaption>织记 · 拼布工作台 <span>保存到手机</span></figcaption>
               <div class="quilt-workspace">
                 <div class="quilt-panel"><b>图层</b><span>拼片</span><span>贴布</span><span>绗线</span></div>
@@ -519,21 +695,19 @@ progress { width: 100%; height: 12px; accent-color: #507055; }
               </div>
             </figure>
           </div>
-          <div class="switch" role="group" aria-label="切换拼布编辑界面">
-            <button type="button" data-choice="phone" aria-controls="quilt-design" aria-pressed="true">手机界面</button>
-            <button type="button" data-choice="desktop" aria-controls="quilt-design" aria-pressed="false">电脑工作台</button>
-          </div>
+          <p class="art-note">同一份方案，手机与电脑接力编辑。</p>
         </div>
       </div>
     </section>
-    <section class="story" id="folders" aria-labelledby="folders-title">
+
+    <section class="story story-folders" id="folders" aria-labelledby="folders-title">
       <div class="story-inner">
         <div class="story-copy">
-          <div class="eyebrow">文件夹收纳</div>
+          <div class="chapter-meta"><span class="chapter-index" aria-hidden="true">05</span><span class="eyebrow">文件夹收纳</span></div>
           <h2 id="folders-title">同款放一起，每份单独看。</h2>
           <p>这组格纹棉布收进同一个文件夹。点开后，每份布的编号和余量仍然清楚可查。</p>
         </div>
-        <div class="art folder-art">
+        <div class="art folder-art has-note">
           <div class="folder-interaction">
             <button class="folder-trigger" type="button" aria-expanded="false" aria-controls="folder-contents" aria-label="格纹棉布文件夹">
               <span class="shot folder-summary"><span class="folder-icon" aria-hidden="true"></span><span><strong>格纹棉布</strong><small>剩余 27 米 · 共 6 份</small></span><span class="folder-count">×6</span></span>
@@ -542,27 +716,84 @@ progress { width: 100%; height: 12px; accent-color: #507055; }
               <div class="folder-items"><div data-material="BL0002"></div><div data-material="BL0003"></div></div>
             </div></div>
           </div>
+          <p class="art-note">点一下文件夹，展开同款布料。</p>
         </div>
       </div>
     </section>
+
     <nav class="chapter-nav" aria-label="功能导览">
-      <a href="#usage">用料与成本</a><a href="#works">复记</a><a href="#library">DIY</a><a href="#quilt">拼布</a><a href="#folders">收纳</a>
+      <a href="#usage">用料</a><a href="#works">复记</a><a href="#library">DIY</a><a href="#quilt">拼布</a><a href="#folders">收纳</a>
     </nav>
   </div>
 </div>
-  <section id="plus" class="wrap" aria-labelledby="plus-title">
-    <div class="plus-panel">
-      <h2 id="plus-title">织记 Plus</h2>
-      <p>解锁不限量记录、快捷复记、Excel 导出、电脑拼布工作台和高级外观。</p>
-      <p>使用织记账号购买，手机与网页共享权益。到期后可手动续购。</p>
-      <a class="pill" href="plus/">查看套餐和账号</a>
+
+<section class="trust wrap" aria-labelledby="trust-title">
+  <div class="trust-panel">
+    <div class="trust-copy">
+      <div class="eyebrow" style="color:#7a8476">本地优先</div>
+      <h2 id="trust-title">手作记录，留在手机里。</h2>
+      <p>布料、作品与照片默认保存在本机，不需要注册也能开始记录。换手机时，导出完整备份即可。</p>
+      <p>更新与内置网页按需联网；手作记录不会上传。</p>
     </div>
-  </section>
+    <ul class="trust-points">
+      <li><span class="tick" aria-hidden="true">✓</span><div><strong>离线可用</strong><span>不联网也能记录、查看和计算。</span></div></li>
+      <li><span class="tick" aria-hidden="true">✓</span><div><strong>完整备份</strong><span>业务数据、照片和偏好一并导出与恢复。</span></div></li>
+      <li><span class="tick" aria-hidden="true">✓</span><div><strong>没有广告</strong><span>核心功能不登录也能用，专注记录本身。</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="plus" class="wrap" aria-labelledby="plus-title">
+  <div class="plus-panel">
+    <div class="plus-copy">
+      <div class="eyebrow">织记 Plus</div>
+      <h2 id="plus-title">把额度，留给下一件作品。</h2>
+      <p>解锁不限量记录、快捷复记、Excel 导出与电脑拼布工作台。</p>
+      <p class="plus-note">使用织记账号购买，手机与网页共享权益；到期后可手动续购。</p>
+    </div>
+    <div class="plus-side">
+      <ul class="plus-benefits">
+        <li>不限量记录</li>
+        <li>快捷复记</li>
+        <li>Excel 导出</li>
+        <li>电脑拼布工作台</li>
+        <li>高级外观</li>
+        <li>手机与网页共享</li>
+      </ul>
+      <a class="pill plus-cta" href="plus/">查看套餐与账号 <span aria-hidden="true">→</span></a>
+      <span class="plus-small">核心记录功能不登录也能使用。</span>
+    </div>
+  </div>
+</section>
 </main>
-<footer class="wrap foot">
-  <span>织记·自然 · 界面演示</span>
-  <a href="https://github.com/youyoudezhuzhu/ZhiJi-Release/releases">版本记录</a>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="foot-brand" href="#top"><img src="app-icon.png" alt="" width="30" height="30">织记·自然</a>
+        <p class="foot-tag">本地优先的手作材料记录。整理布料、纸样与物品，记下每一次用料。</p>
+      </div>
+      <div class="foot-col">
+        <h3>开始使用</h3>
+        <a href="downloads/">下载最新版</a>
+        <a href="plus/">织记 Plus</a>
+        <a href="dl/stable.json">更新清单</a>
+      </div>
+      <div class="foot-col">
+        <h3>更多</h3>
+        <a href="https://github.com/youyoudezhuzhu/ZhiJi-Release/releases">版本记录</a>
+        <a href="#features">功能速览</a>
+        <a href="#top">回到顶部</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© <span id="year">2026</span> 织记 · 自然</span>
+      <span>Android 8.0+ · 问题反馈请在 App 内提交</span>
+    </div>
+  </div>
 </footer>
+
 <template id="material-template">
   <div class="web-card material-card">
     <span class="fabric fabric-gingham" aria-hidden="true"></span>
@@ -573,6 +804,7 @@ progress { width: 100%; height: 12px; accent-color: #507055; }
     </div>
   </div>
 </template>
+
 <script>
 // 每份物料的演示数据集中维护，首页、文件夹和库存对照共用同一卡片。
 const inventory = {
@@ -584,6 +816,7 @@ const cardTemplate = document.querySelector('#material-template');
 document.querySelectorAll('[data-material]').forEach(host => {
   const key = host.dataset.material;
   const material = inventory[key === '记录后' ? '主卡' : key];
+  if (!material) return;
   const card = cardTemplate.content.cloneNode(true);
   card.querySelector('strong').textContent = material.name;
   card.querySelector('.material-id').textContent = material.id;
@@ -619,12 +852,14 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
 
 const folderButton = document.querySelector('.folder-trigger');
 const folderContents = document.querySelector('#folder-contents');
-folderButton.addEventListener('click', () => {
-  const open = folderButton.getAttribute('aria-expanded') !== 'true';
-  folderButton.setAttribute('aria-expanded', String(open));
-  folderContents.setAttribute('aria-hidden', String(!open));
-  folderContents.toggleAttribute('data-open', open);
-});
+if (folderButton && folderContents) {
+  folderButton.addEventListener('click', () => {
+    const open = folderButton.getAttribute('aria-expanded') !== 'true';
+    folderButton.setAttribute('aria-expanded', String(open));
+    folderContents.setAttribute('aria-hidden', String(!open));
+    folderContents.toggleAttribute('data-open', open);
+  });
+}
 
 const stories = document.querySelector('.stories');
 const stage = stories.querySelector('.stage');
@@ -755,6 +990,21 @@ document.querySelectorAll('.quilt-sample').forEach(sample => {
     sample.append(patch);
   });
 });
+
+// 首屏显示最新版本号；清单不可用时静默隐藏。
+const versionChip = document.getElementById('hero-version');
+if (versionChip) {
+  fetch('dl/stable.json', {cache: 'no-store'})
+    .then(response => response.ok ? response.json() : null)
+    .then(manifest => {
+      if (!manifest || !manifest.version_name) return;
+      versionChip.textContent = '最新版 ' + manifest.version_name;
+      versionChip.hidden = false;
+    })
+    .catch(() => {});
+}
+const yearNode = document.getElementById('year');
+if (yearNode) yearNode.textContent = String(new Date().getFullYear());
 </script>
 </body>
 </html>
