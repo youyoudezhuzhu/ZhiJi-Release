@@ -25,13 +25,13 @@
 | Pages | 产品介绍首页、下载页、`dl/latest.apk` 直链、`dl/stable.json` 清单 | 工作流自动生成 |
 | git | `updates/stable.json`、`docs/dl/stable.json`、`docs/downloads/index.html`、`docs/dl/SHA256SUMS-*.txt` | 工作流自动提交 |
 
-APK 只存在于 Release 资产和 Pages artifact 中；`docs/dl/latest.apk` 被 `.gitignore` 忽略。
+APK 只存在于 Release 资产和 Pages artifact 中；两个 APK 直链文件都被 `.gitignore` 忽略。
 
 ---
 
 ## 2. 版本与资产命名
 
-- `versionCode` 必须**严格大于**线上版本；升级判断只看它。
+- `versionCode` 必须**严格大于两个渠道已发布的最高版本号**；升级判断只看它。测试版设备切回稳定版后，需要等稳定版的版本号超过已安装版本才能覆盖更新。
 - 版本名（`version_name`）按项目自己的序列递增即可，但必须与 APK 内一致。
 - Release tag：`v<version_name>`。
 - Release 标题：`织记 v<version_name>`。
@@ -91,7 +91,7 @@ sha256sum "ZhiJi-v<version_name>-original-signed.apk" > "SHA256SUMS-<version_nam
 # 文件内容形如：<sha256>  ZhiJi-v<version_name>-original-signed.apk
 ```
 
-一次 Release 只放一个匹配 `ZhiJi-v*-original-signed.apk` 的 APK；工作流只取匹配到的第一个。
+一次 Release 只放一个匹配 `ZhiJi-v*-original-signed.apk` 的 APK；工作流会拒绝多个匹配项。
 
 读取签名证书 SHA-256：
 
@@ -212,7 +212,7 @@ Pages/CDN 刷新可能有几分钟延迟；超过约 10 分钟仍是旧内容，
 
 | 现象 | 处理 |
 | --- | --- |
-| 发布 Release 后 Actions 没触发 | 检查是否 draft 或 pre-release；检查工作流是否启用 |
+| 发布 Release 后 Actions 没触发 | 检查是否已从草稿发布、发布类型是否符合渠道，以及工作流是否启用 |
 | 工作流报 APK sha mismatch | `update-manifest.json` 的 `sha256` 与实际上传的 APK 不一致，重新生成后重传 |
 | 工作流报清单/资产缺失 | 确认 3 个资产名完全符合第 2 节命名 |
 | `deploy` 在 0 个步骤失败 | 仓库 `github-pages` 环境策略需允许 `main` 分支和 `v*` tag |
