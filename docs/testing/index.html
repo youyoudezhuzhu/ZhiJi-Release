@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>织记 · 测试版下载</title>
+<style>
+  body { margin: 0; background: #f7f4eb; color: #252d24; font: 1rem/1.7 system-ui, sans-serif; }
+  main { max-width: 38rem; margin: 8vh auto; padding: 1.5rem; }
+  h1 { line-height: 1.25; }
+  a { color: #345e40; }
+  #download { display: inline-block; padding: .7rem 1.2rem; background: #345e40; color: white; border-radius: .6rem; }
+  #download[hidden] { display: none; }
+  #notes { white-space: pre-wrap; }
+</style>
+<main>
+  <a href="../downloads/">返回稳定版下载</a>
+  <h1>织记 · 测试版</h1>
+  <p>测试版用于提前体验新功能。Android 只允许覆盖安装版本号更高的安装包。</p>
+  <p id="status" role="status">正在检查测试版…</p>
+  <a id="download" hidden>下载测试版 APK</a>
+  <p id="notes" hidden></p>
+  <p><a href="https://github.com/youyoudezhuzhu/ZhiJi-Release/releases">GitHub Releases</a></p>
+</main>
+<script>
+  async function showTestRelease() {
+    const status = document.getElementById("status");
+    try {
+      const response = await fetch("../dl/test.json", { cache: "no-cache" });
+      if (response.status === 404) {
+        status.textContent = "暂无可下载的测试版。";
+        return;
+      }
+      if (!response.ok) throw new Error("manifest");
+      const release = await response.json();
+      if (release.channel !== "test" || !Number.isSafeInteger(release.version_code)) {
+        throw new Error("channel");
+      }
+      status.textContent = `版本 ${release.version_name}（${release.version_code}）`;
+      const download = document.getElementById("download");
+      download.href = `../dl/latest-test.apk?v=${release.version_code}`;
+      download.hidden = false;
+      if (release.notes) {
+        const notes = document.getElementById("notes");
+        notes.textContent = release.notes;
+        notes.hidden = false;
+      }
+    } catch {
+      status.textContent = "暂时无法获取测试版信息，请稍后重试。";
+    }
+  }
+  showTestRelease();
+</script>
+</html>

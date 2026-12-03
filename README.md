@@ -4,12 +4,12 @@
 
 ## 下载最新版本
 
-到 [Releases](https://github.com/youyoudezhuzhu/ZhiJi-Release/releases) 页面，下载最新的 `ZhiJi-v*.apk` 覆盖安装即可，数据会保留（升级前建议先做完整备份）。
+默认从 [稳定版下载页](https://zhiji.yiling.win/downloads/) 更新。需要提前体验可使用 [测试版下载页](https://zhiji.yiling.win/testing/)。两个渠道均从 [Releases](https://github.com/youyoudezhuzhu/ZhiJi-Release/releases) 获取原签名 APK，Android 只允许覆盖安装更高版本号的包。升级前建议做完整备份。
 
-- 包名：`com.buku.fabric`
-- 签名：固定为原证书，可直接覆盖升级；如提示签名不一致，请先卸载旧包，但会丢失数据
+- 包名：`com.zhiji.yz`
+- 签名：固定为原证书。出现签名不一致时，请先核对下载来源和当前安装包的签名。
 - 版本号规则：`1.2.1a1 → a9 → b1 → …`，向后递增；**`aN` 是正式版本序列，不是 alpha 测试版**
-- 临时测试包才用 GitHub Release 的 pre-release 标记：标记后不会更新 `stable.json`/Pages，正式用户不受影响
+- 测试版用 GitHub Pre-release，生成独立的测试版清单和下载地址。稳定版继续沿用原地址。
 
 ## 发布者 / Agent 文档
 
@@ -23,7 +23,7 @@
 
 - Release 资产：APK、`SHA256SUMS-<版本>.txt`、`update-manifest.json`
 - Pages 站点文件：`docs/index.html` 是产品介绍，`docs/downloads/index.html` 是下载页，`docs/dl/` 放更新清单与校验文件
-- 更新清单副本：`updates/stable.json`
+- 更新清单副本：`updates/stable.json`、`updates/test.json`（有测试版时生成）
 - `docs/dl/latest.apk` 由 Pages artifact 提供，**不进入 git**
 
 ## 说明

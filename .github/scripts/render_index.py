@@ -166,7 +166,7 @@ footer { padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--m
 </header>
 <main class="wrap">
   <section class="hero">
-    <div class="eyebrow">ANDROID · 直接下载</div>
+    <div class="eyebrow">ANDROID · 稳定版</div>
     <h1>下载织记 · 自然</h1>
     <p class="lead">本地优先的手作记录应用。布料、纸样、物品、作品与拼布设计，都留在自己的手机里。</p>
   </section>
@@ -218,7 +218,8 @@ $notes
   <div class="wrap">
     <div class="foot-links">
       <a href="../">官网首页</a>
-      <a href="../dl/stable.json">更新清单</a>
+      <a href="../dl/stable.json">稳定版更新清单</a>
+      <a href="../testing/">测试版下载</a>
       <a href="https://github.com/youyoudezhuzhu/ZhiJi-Release/releases">GitHub Releases</a>
     </div>
     <p>织记 · 自然 —— 本地优先的手作记录应用。业务数据不上传，无需注册。</p>

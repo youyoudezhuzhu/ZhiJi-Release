@@ -10,7 +10,14 @@
 
 ## 1. 发布库的产出物
 
-一次正式发布由三部分组成：
+稳定版和测试版共用包名 `com.zhiji.yz` 与原签名，两个渠道共享递增的 `versionCode` 序列。App 默认仍读取原稳定版地址。
+
+| 渠道 | GitHub 发布类型 | 清单的 `channel` | Pages 清单 / APK | 下载页 |
+| --- | --- | --- | --- | --- |
+| 稳定版 | 正式 Release，设为 Latest | `stable` | `/dl/stable.json` / `/dl/latest.apk` | `/downloads/` |
+| 测试版 | Pre-release | `test` | `/dl/test.json` / `/dl/latest-test.apk` | `/testing/` |
+
+两个渠道的 raw 兜底为 `updates/stable.json` 和 `updates/test.json`。测试版清单在首个测试版发布时生成。每个发布的产出位置如下：
 
 | 位置 | 内容 | 谁维护 |
 | --- | --- | --- |
@@ -130,7 +137,7 @@ REL_ID=$(gh api "repos/<owner>/<repo>/releases/tags/<tag>" --jq .id)
 gh api -X PATCH "repos/<owner>/<repo>/releases/$REL_ID" -F draft=false
 ```
 
-发布后会自动触发 `Sync latest APK to GitHub Pages`。到 Actions 确认本次 run 成功。
+稳定版保持正式 Release 并设为 Latest。测试版创建草稿时额外传 `--prerelease`，清单的 `channel` 用 `test`，Pages APK 地址用 `/dl/latest-test.apk?v=<version_code>`。两种 Release 都在资产齐全后发布，自动触发 `Sync latest APK to GitHub Pages`。
 
 ### 5.4 也可以只在 GitHub 网页操作
 
@@ -138,21 +145,17 @@ gh api -X PATCH "repos/<owner>/<repo>/releases/$REL_ID" -F draft=false
 2. 创建 tag `<tag>`，标题、说明填好；
 3. 上传 3 个资产；
 4. 确认资产齐全后点 Publish release；
-5. 不要勾选 “Set as a pre-release”（pre-release 不会更新 Pages）。
+5. 稳定版选 Latest，测试版勾选 “Set as a pre-release”。
 
 ---
 
 ## 6. Pages 是怎么更新的
 
-`.github/workflows/sync-pages-apk.yml` 在 Release `published`（非 pre-release）或手动 dispatch 时运行：
+.github/workflows/sync-pages-apk.yml 在 Release 和 Pre-release 的 `published` 事件及手动触发时运行。每次都构建完整 Pages artifact：
 
-1. 解析 Release tag，下载 `update-manifest.json`；
-2. 校验清单字段，读取版本与 SHA-256；
-3. 下载 Release 中的 APK，校验文件名与 SHA-256 是否和清单一致；
-4. 生成 `docs/dl/latest.apk`、`docs/dl/SHA256SUMS-<版本>.txt`、两份 `stable.json`、`docs/downloads/index.html`。官网介绍 `docs/index.html` 独立维护；
-5. 只在 Release 事件下删除除当前 tag 外的旧 Release 和 tag；
-6. 提交很小的元数据文件（**不提交 APK**）；
-7. 上传 `docs/` 为 Pages artifact，由 `actions/deploy-pages` 部署。
+1. 分别选取当前稳定版和最新测试版，校验渠道、版本、三个资产名称及 APK 的 SHA-256。
+2. 各自生成 Pages 清单、raw 清单、APK 直链和校验文件。只有稳定版清单用于生成 `docs/downloads/index.html`，测试版页面独立读取测试清单。
+3. 提交小型元数据，再部署 Pages。Release 事件清理本渠道旧版本，另一个渠道的发布保留。手动重跑不清理发布。
 
 发布后：
 
@@ -162,18 +165,18 @@ gh api -X PATCH "repos/<owner>/<repo>/releases/$REL_ID" -F draft=false
 - Pages 清单：`https://<owner>.github.io/<repo>/dl/stable.json`
 - raw 清单：`https://raw.githubusercontent.com/<owner>/<repo>/main/updates/stable.json`
 
-两份清单内容一致，更新器会优先读 Pages，用 raw 作为兜底。
+每个渠道的 Pages 与 raw 清单内容一致，更新器会优先读 Pages，用本渠道的 raw 清单兜底。
 
 ### 手动重跑 / 只刷新 Pages
 
 ```bash
-# 用指定 Release 重新部署（不删除旧 Release）
+# 用指定渠道的当前 Release 重新部署（不删除旧 Release）
 gh workflow run sync-pages-apk.yml \
   --repo <owner>/<repo> \
   --ref main \
   -f tag=<tag>
 
-# 不带 tag：同步最新非 pre-release
+# 不带 tag：重新同步两个渠道
 gh workflow run sync-pages-apk.yml \
   --repo <owner>/<repo> \
   --ref main
@@ -185,12 +188,12 @@ gh workflow run sync-pages-apk.yml \
 
 ## 7. 发布后核验
 
-1. Release 只有当前版本，tag 正确，3 个资产齐全；
+1. 本渠道 Release 的 tag 正确，3 个资产齐全，另一渠道保留；
 2. Pages 清单的 `version_name`、`version_code`、`sha256` 与 Release 一致；
-3. 下载 `dl/latest.apk` 后 SHA-256 与清单一致；
+3. 下载对应渠道的 Pages APK 后，SHA-256 与该渠道清单一致；
 4. 下载页显示的版本号正确；
 5. 本次 Actions run 结论为成功；
-6. `docs/dl/SHA256SUMS-*.txt` 只剩当前版本；
+6. 稳定版与测试版分别只有当前校验文件；
 7. 仓库里没有任何 APK 被提交。
 
 只读核验命令：
@@ -217,7 +220,7 @@ Pages/CDN 刷新可能有几分钟延迟；超过约 10 分钟仍是旧内容，
 | 旧 Release 没被删 | 自动清理只在 Release `published` 事件运行；手动 dispatch 不删除，需要手动删 |
 | 下载页 404 | 确认 Pages Source 为 GitHub Actions，且 deploy job 成功 |
 | 直链下载到旧 APK | 换带版本参数的 URL（`?v=<version_code>`）或稍后重试 |
-| pre-release 后 Pages 没变 | 这是预期行为；正式发布请用非 pre-release |
+| 发布测试版后稳定版页面没变 | 查看 `/testing/`、`/dl/test.json` 和 `/dl/latest-test.apk`，稳定版地址独立更新 |
 
 ---
 
@@ -238,7 +241,7 @@ Pages/CDN 刷新可能有几分钟延迟；超过约 10 分钟仍是旧内容，
 - `github-pages` 环境需允许 `main` 分支和 `v*` tag，否则 Release 触发的 deploy 会失败。
 - 工作流所需权限：`contents: write`、`pages: write`、`id-token: write`。
 - 不要手工修改 `docs/downloads/index.html`、`docs/dl/stable.json`、`updates/stable.json`；它们由工作流按 Release 内容生成。
-- 删除旧 Release 的行为由工作流在 Release 事件中执行，保留策略以当前工作流为准。
+- 旧 Release 只在自动发布事件中按渠道清理，每个渠道各保留一个当前发布。
 
 ---
 
