@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "stable",
-  "version_name": "1.2.2",
-  "version_code": 52,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.2/ZhiJi-v1.2.2-original-signed.apk",
-  "apk_url_alt": "https://github.com/youyoudezhuzhu/ZhiJi-Release/releases/download/v1.2.2/ZhiJi-v1.2.2-original-signed.apk",
-  "sha256": "7b23e244ef5078cba6d49e53221f3d04d13646e2060f1de125bd3aeb02d67094",
+  "version_name": "1.2.4",
+  "version_code": 55,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.4/ZhiJi-v1.2.4-original-signed.apk",
+  "apk_url_alt": "",
+  "sha256": "debc5a2cda9c6a02cbc740e164c67f0fab2185ca9908173e7182a89b2993c300",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "308c5cba1768bec902784381f44647f6665cf272",
-  "notes": "- 新增稳定版和测试版更新渠道，默认使用稳定版。\n- 新建或编辑作品、物料时，可以一次选择多张图片并逐张裁剪。\n- 作品详情的成本和利润卡片可点击翻转，在累计金额与单件金额之间切换。\n- 调整底部弹窗列表的边界滚动，使用记录的用量输入支持输入法快捷计算。\n- 移除照片转像素拼布入口，已保存的拼布方案仍可继续编辑。",
-  "published_at": "2026-12-03T13:32:24Z"
+  "source_commit": "48ecd37bd99c3b6fb9a0c9fe118bd99c53ece4f1",
+  "notes": "# 织记 1.2.4 稳定版\n\n本版将 1.2.3a2 测试版内容转为稳定版，主要更新：\n\n- 使用记录新增「全部使用」，超量部分标红，微小尾差自动计入成本。\n- 新选照片默认尝试无损压缩，减少体积同时尽量保留画质。\n- 优化尺寸快捷输入、卡片展示、编号搜索和双击回顶。\n- 包含 1.2.3a2 测试版以来的交互与显示修正。\n\n升级不会清除本机业务数据；仍建议在系统设置中保留原有签名覆盖安装。",
+  "published_at": "2026-12-04T13:16:28Z"
 }
