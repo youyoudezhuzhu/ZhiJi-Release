@@ -3,7 +3,7 @@
   "channel": "stable",
   "version_name": "1.2.2",
   "version_code": 52,
-  "apk_url": "https://youyoudezhuzhu.github.io/ZhiJi-Release/dl/latest.apk?v=52",
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.2/ZhiJi-v1.2.2-original-signed.apk",
   "apk_url_alt": "https://github.com/youyoudezhuzhu/ZhiJi-Release/releases/download/v1.2.2/ZhiJi-v1.2.2-original-signed.apk",
   "sha256": "7b23e244ef5078cba6d49e53221f3d04d13646e2060f1de125bd3aeb02d67094",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
