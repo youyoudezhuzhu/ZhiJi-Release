@@ -11,6 +11,12 @@ import sys
 from tempfile import TemporaryDirectory
 
 
+# 仅启用已经上传并按 SHA-256 核对过的稳定版镜像。
+STABLE_GITEE_MIRRORS = {
+    "v1.2.2": "7b23e244ef5078cba6d49e53221f3d04d13646e2060f1de125bd3aeb02d67094",
+}
+
+
 def gh(*args):
     return subprocess.check_output(
         ["gh", *args, "--repo", os.environ["GITHUB_REPOSITORY"]], text=True, encoding="utf-8"
@@ -60,10 +66,16 @@ def stage(channel, release, directory):
             old.unlink()
     shutil.copyfile(apk, dl / apk_name_on_pages)
     (dl / f"{checksum_prefix}{version}.txt").write_text(checksum + "\n", encoding="utf-8")
-    shutil.copyfile(manifest_file, current)
-    shutil.copyfile(manifest_file, dl / current.name)
+    if channel == "stable" and STABLE_GITEE_MIRRORS.get(tag) == sha:
+        manifest["apk_url"] = (
+            f"https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/{tag}/{apk_name}"
+        )
+        current.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    else:
+        shutil.copyfile(manifest_file, current)
+    shutil.copyfile(current, dl / current.name)
     if channel == "stable":
-        subprocess.run([sys.executable, ".github/scripts/render_index.py", str(manifest_file),
+        subprocess.run([sys.executable, ".github/scripts/render_index.py", str(current),
                         str(apk.stat().st_size), "docs/downloads/index.html"], check=True)
     print(f"{channel}: {tag} ({code})")
 

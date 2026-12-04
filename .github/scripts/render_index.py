@@ -177,7 +177,7 @@ footer { padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--m
       <span class="chip">versionCode $code</span>
       <span class="chip gold">$size MB</span>
     </div>
-    <a class="download" href="../dl/latest.apk" download="ZhiJi-v$version.apk">
+    <a class="download" href="$download_url">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
       下载 APK（$size MB）
     </a>
@@ -232,6 +232,13 @@ $notes
 notes_html = render_notes(manifest.get("notes", ""))
 body = page.substitute(
     version=esc(version),
+    download_url=esc(
+        manifest["apk_url"]
+        if manifest.get("apk_url", "").startswith(
+            "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/"
+        )
+        else "../dl/latest.apk"
+    ),
     code=code,
     size="%.1f" % size_mb,
     date=esc((published[:10]) or ""),
