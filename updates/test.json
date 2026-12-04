@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "channel": "test",
+  "version_name": "1.2.3a1",
+  "version_code": 53,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.3a1/ZhiJi-v1.2.3a1-original-signed.apk",
+  "apk_url_alt": "",
+  "sha256": "a2137546c77ba946f9c814e88441a318a5d59542b9375aed307e4e5ac566264b",
+  "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
+  "source_commit": "",
+  "notes": "- 新建或编辑作品和物料时，点添加图片直接打开相册，支持一次选择多张并逐张裁剪。\n- 稳定版和测试版分别从 Gitee 检查更新并下载，移除 GitHub 下载加速选项。",
+  "published_at": "2026-12-04T00:54:05Z"
+}
