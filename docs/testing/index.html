@@ -19,7 +19,7 @@
   <p id="status" role="status">正在检查测试版…</p>
   <a id="download" hidden>下载测试版 APK</a>
   <p id="notes" hidden></p>
-  <p><a href="https://github.com/youyoudezhuzhu/ZhiJi-Release/releases">GitHub Releases</a></p>
+  <p><a href="https://gitee.com/youyoudezhuzhu/zhiji-release/releases">Gitee 发行版</a></p>
 </main>
 <script>
   async function showTestRelease() {
@@ -37,7 +37,10 @@
       }
       status.textContent = `版本 ${release.version_name}（${release.version_code}）`;
       const download = document.getElementById("download");
-      download.href = `../dl/latest-test.apk?v=${release.version_code}`;
+      const mirror = "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/";
+      download.href = typeof release.apk_url === "string" && release.apk_url.startsWith(mirror)
+        ? release.apk_url
+        : `../dl/latest-test.apk?v=${release.version_code}`;
       download.hidden = false;
       if (release.notes) {
         const notes = document.getElementById("notes");
