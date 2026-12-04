@@ -10,7 +10,7 @@
 
 ## 1. 发布库的产出物
 
-稳定版和测试版共用包名 `com.zhiji.yz` 与原签名，两个渠道共享递增的 `versionCode` 序列。App 默认仍读取原稳定版地址。
+稳定版和测试版共用包名 `com.zhiji.yz` 与原签名，两个渠道共享递增的 `versionCode` 序列。新版 App 从 Gitee 读取按渠道拆分的更新清单，旧版可继续通过 Pages 或 GitHub raw 检查。两站同时发布同一套附件，GitHub 保留历史，Gitee 每个渠道保留最新版。
 
 | 渠道 | GitHub 发布类型 | 清单的 `channel` | Pages 清单 / APK | 下载页 |
 | --- | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ APK 只存在于 Release 资产和 Pages artifact 中；两个 APK 直链文件�
 ## 2. 版本与资产命名
 
 - `versionCode` 必须**严格大于两个渠道已发布的最高版本号**；升级判断只看它。测试版设备切回稳定版后，需要等稳定版的版本号超过已安装版本才能覆盖更新。
-- 版本名（`version_name`）按项目自己的序列递增即可，但必须与 APK 内一致。
+- 稳定版版本名按纯数字递增，例如 `1.2.2 → 1.2.3`。测试版在三段数字后加小写字母和数字，例如 `1.2.3a1 → 1.2.3a2`、`1.2.3a9 → 1.2.3b1`。两个渠道的版本名都须与 APK 一致。
 - Release tag：`v<version_name>`。
 - Release 标题：`织记 v<version_name>`。
 - APK 资产名：`ZhiJi-v<version_name>-original-signed.apk`。
@@ -66,8 +66,8 @@ APK 只存在于 Release 资产和 Pages artifact 中；两个 APK 直链文件�
   "channel": "stable",
   "version_name": "<version_name>",
   "version_code": <version_code>,
-  "apk_url": "https://<owner>.github.io/<repo>/dl/latest.apk?v=<version_code>",
-  "apk_url_alt": "https://github.com/<owner>/<repo>/releases/download/v<version_name>/ZhiJi-v<version_name>-original-signed.apk",
+  "apk_url": "https://gitee.com/<owner>/zhiji-release/releases/download/v<version_name>/ZhiJi-v<version_name>-original-signed.apk",
+  "apk_url_alt": "",
   "sha256": "<APK 的 SHA-256>",
   "signer_sha256": "<APK 签名证书 SHA-256>",
   "source_commit": "<构建提交，可留空>",
@@ -103,6 +103,8 @@ apksigner verify --print-certs <apk> | grep 'SHA-256 digest'
 
 ## 5. 发布流程（推荐：gh CLI）
 
+先将三个同名附件发布到 Gitee。稳定版用正式发行版，测试版用预览版本。将同一份更新清单发布为 Gitee 的 `master/updates/stable.json` 或 `master/updates/test.json`，并核对清单与下载的 APK。随后在 GitHub 发布相同的附件。完成本指南第 7 节的核验后，清理 Gitee 同渠道被替换的旧版。
+
 以下命令中的 `<owner>/<repo>` 替换为本仓库；`<tag>` 为 `v<version_name>`。
 
 ### 5.1 创建 Draft Release
@@ -137,7 +139,7 @@ REL_ID=$(gh api "repos/<owner>/<repo>/releases/tags/<tag>" --jq .id)
 gh api -X PATCH "repos/<owner>/<repo>/releases/$REL_ID" -F draft=false
 ```
 
-稳定版保持正式 Release 并设为 Latest。测试版创建草稿时额外传 `--prerelease`，清单的 `channel` 用 `test`，Pages APK 地址用 `/dl/latest-test.apk?v=<version_code>`。两种 Release 都在资产齐全后发布，自动触发 `Sync latest APK to GitHub Pages`。
+稳定版保持正式 Release 并设为 Latest。测试版创建草稿时额外传 `--prerelease`，清单的 `channel` 用 `test`。两条渠道的 `apk_url` 都使用该发行版的 Gitee APK 附件地址，Pages 仍提供对应的兼容直链。两种 Release 都在资产齐全后发布，自动触发 `Sync latest APK to GitHub Pages`。
 
 ### 5.4 也可以只在 GitHub 网页操作
 
@@ -155,7 +157,7 @@ gh api -X PATCH "repos/<owner>/<repo>/releases/$REL_ID" -F draft=false
 
 1. 分别选取当前稳定版和最新测试版，校验渠道、版本、三个资产名称及 APK 的 SHA-256。
 2. 各自生成 Pages 清单、raw 清单、APK 直链和校验文件。只有稳定版清单用于生成 `docs/downloads/index.html`，测试版页面独立读取测试清单。
-3. 提交小型元数据，再部署 Pages。Release 事件清理本渠道旧版本，另一个渠道的发布保留。手动重跑不清理发布。
+3. 提交小型元数据，再部署 Pages。GitHub 保留所有已发布版本和附件。
 
 发布后：
 
@@ -182,7 +184,7 @@ gh workflow run sync-pages-apk.yml \
   --ref main
 ```
 
-注意：手动 dispatch 只刷新 Pages，**不会**清理旧 Release。
+手动 dispatch 用于刷新 Pages。
 
 ---
 
@@ -217,7 +219,7 @@ Pages/CDN 刷新可能有几分钟延迟；超过约 10 分钟仍是旧内容，
 | 工作流报清单/资产缺失 | 确认 3 个资产名完全符合第 2 节命名 |
 | `deploy` 在 0 个步骤失败 | 仓库 `github-pages` 环境策略需允许 `main` 分支和 `v*` tag |
 | Pages 仍是旧版 | 可能 CDN 延迟；或本次部署与上次 build version 相同被忽略，手动 dispatch 一次 |
-| 旧 Release 没被删 | 自动清理只在 Release `published` 事件运行；手动 dispatch 不删除，需要手动删 |
+| Gitee 同渠道还有旧版 | 两站新版本核验通过后，清理 Gitee 本渠道被替换的旧版 |
 | 下载页 404 | 确认 Pages Source 为 GitHub Actions，且 deploy job 成功 |
 | 直链下载到旧 APK | 换带版本参数的 URL（`?v=<version_code>`）或稍后重试 |
 | 发布测试版后稳定版页面没变 | 查看 `/testing/`、`/dl/test.json` 和 `/dl/latest-test.apk`，稳定版地址独立更新 |
@@ -241,7 +243,7 @@ Pages/CDN 刷新可能有几分钟延迟；超过约 10 分钟仍是旧内容，
 - `github-pages` 环境需允许 `main` 分支和 `v*` tag，否则 Release 触发的 deploy 会失败。
 - 工作流所需权限：`contents: write`、`pages: write`、`id-token: write`。
 - 不要手工修改 `docs/downloads/index.html`、`docs/dl/stable.json`、`updates/stable.json`；它们由工作流按 Release 内容生成。
-- 旧 Release 只在自动发布事件中按渠道清理，每个渠道各保留一个当前发布。
+- GitHub 保留历史发行版和附件。Gitee 双渠道各保留一个当前发行版。
 
 ---
 

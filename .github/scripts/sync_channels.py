@@ -82,22 +82,21 @@ def stage(channel, release, directory):
 
 def main():
     releases = json.loads(gh("release", "list", "--exclude-drafts", "--limit", "100",
-                             "--json", "tagName,isLatest,isPrerelease,publishedAt"))
-    stable = next((release for release in releases if release["isLatest"] and not release["isPrerelease"]), None)
+                             "--json", "tagName,isPrerelease,publishedAt"))
+    stable = json.loads(gh("release", "view", "--json", "tagName,isDraft,isPrerelease"))
+    if stable["isDraft"] or stable["isPrerelease"]:
+        raise ValueError("没有已发布的稳定版")
     test = max((release for release in releases if release["isPrerelease"]),
                key=lambda release: release["publishedAt"], default=None)
     target_tag = os.environ.get("INPUT_TAG")
     if target_tag:
-        target = next((release for release in releases if release["tagName"] == target_tag), None)
-        if target is None:
+        target = json.loads(gh("release", "view", target_tag, "--json", "tagName,isDraft,isPrerelease"))
+        if target["isDraft"]:
             raise ValueError(f"没有已发布的 {target_tag}")
         if target["isPrerelease"]:
             test = target
         else:
             stable = target
-    if stable is None:
-        raise ValueError("没有已发布的稳定版")
-
     with TemporaryDirectory() as temp:
         directory = Path(temp)
         stage("stable", stable, directory)
@@ -107,16 +106,6 @@ def main():
             for path in [Path("updates/test.json"), *Path("docs/dl").glob("SHA256SUMS-test-*.txt"),
                          Path("docs/dl/test.json"), Path("docs/dl/latest-test.apk")]:
                 path.unlink(missing_ok=True)
-
-    event_tag = os.environ.get("EVENT_TAG")
-    published = next((release for release in (stable, test) if release and release["tagName"] == event_tag), None)
-    if published:
-        older_tags = [release["tagName"] for release in releases
-                      if release["isPrerelease"] == published["isPrerelease"]
-                      and release["publishedAt"] < published["publishedAt"]]
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-            output.write(f"older_tags={json.dumps(older_tags)}\n")
-
 
 if __name__ == "__main__":
     main()

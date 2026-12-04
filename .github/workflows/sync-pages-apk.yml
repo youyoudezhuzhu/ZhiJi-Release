@@ -23,8 +23,6 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    outputs:
-      older_tags: ${{ steps.rel.outputs.older_tags }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,11 +30,9 @@ jobs:
           fetch-depth: 0
 
       - name: Stage both release channels
-        id: rel
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INPUT_TAG: ${{ inputs.tag }}
-          EVENT_TAG: ${{ github.event.release.tag_name }}
         run: python3 .github/scripts/sync_channels.py
 
       - name: Commit only small metadata (never the APK)
@@ -73,21 +69,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-
-  retain-releases:
-    needs: [sync, deploy]
-    if: github.event_name == 'release' && needs.sync.outputs.older_tags != '' && needs.sync.outputs.older_tags != '[]'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Retain the latest release in the published channel
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OLDER_TAGS: ${{ needs.sync.outputs.older_tags }}
-        run: |
-          set -euo pipefail
-          jq -r '.[]' <<< "$OLDER_TAGS" | while read -r tag; do
-            gh release delete --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag -- "$tag" || \
-              echo "::warning::could not delete release $tag"
-          done
