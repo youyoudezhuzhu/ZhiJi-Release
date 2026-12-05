@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "stable",
-  "version_name": "1.2.4",
-  "version_code": 55,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.4/ZhiJi-v1.2.4-original-signed.apk",
+  "version_name": "1.2.5",
+  "version_code": 58,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.5/ZhiJi-v1.2.5-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "debc5a2cda9c6a02cbc740e164c67f0fab2185ca9908173e7182a89b2993c300",
+  "sha256": "b9fc50a244ae34a4bc7401c09499a4ab585103a71fa5b66cd6f4663a969dcfe4",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "48ecd37bd99c3b6fb9a0c9fe118bd99c53ece4f1",
-  "notes": "# 织记 1.2.4 稳定版\n\n本版将 1.2.3a2 测试版内容转为稳定版，主要更新：\n\n- 使用记录新增「全部使用」，超量部分标红，微小尾差自动计入成本。\n- 新选照片默认尝试无损压缩，减少体积同时尽量保留画质。\n- 优化尺寸快捷输入、卡片展示、编号搜索和双击回顶。\n- 包含 1.2.3a2 测试版以来的交互与显示修正。\n\n升级不会清除本机业务数据；仍建议在系统设置中保留原有签名覆盖安装。",
-  "published_at": "2026-12-04T13:16:28Z"
+  "source_commit": "45c5d7beb06b663b33dc272da559327df9525914",
+  "notes": "# 织记 1.2.5 稳定版\n\n本次稳定版在 1.2.4 基础上更新：\n\n- 本机照片保存与备份共用同一套压缩：可选无损或平衡有损，已有有损照片不会重复压缩。普通 sRGB 照片支持有损压缩，广色域和 HDR 照片保留原文件。\n- 物料、文件夹和作品卡片统一封面与卡片高度，名称下方不再留大块空白；收藏按钮不再挤压标题。\n- 清洗状态与使用状态右移，与收藏爱心右侧对齐。\n- 检查更新优先使用官网清单，失败时自动改用备用地址；稳定版和测试版分开检查。升级到本版后，后续更新不再依赖 Gitee。\n\n升级不会清除本机业务数据；建议升级前保留完整备份。",
+  "published_at": "2026-12-05T10:06:19Z"
 }
