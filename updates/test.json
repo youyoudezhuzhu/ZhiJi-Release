@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.5a1",
-  "version_code": 56,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.5a1/ZhiJi-v1.2.5a1-original-signed.apk",
+  "version_name": "1.2.5a2",
+  "version_code": 57,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.5a2/ZhiJi-v1.2.5a2-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "a8d8021c46b6f4f3cdb775ec23e40b50a57f344ae155f22c8c597b04593edf5c",
+  "sha256": "d9309c4b6d4e01b289099aeb53ab634a241c4c4281ee547427a096f6d1642e92",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "582af784233470998c181e9f7533df868ec54105",
-  "notes": "- 统一布料、物品和纸样卡片布局，属性可横滑，并可在设置里拖动排序。\n- 布料清洗状态改为长按切换，应用内提示气泡位置统一。\n- 作品金额卡去掉双向箭头，并记住上次显示的是累计金额还是单件金额。",
-  "published_at": "2026-12-05T03:15:28Z"
+  "source_commit": "49ed0ed64649209a7d80895607e2626c7829d7c6",
+  "notes": "# 织记 1.2.5a2 测试版\n\n本版在 1.2.5a1 基础上更新：\n\n- 本机照片保存与备份共用同一套压缩：可选无损或平衡有损，已有有损照片不会重复压缩。普通 sRGB 照片支持有损压缩，广色域和 HDR 照片保留原文件。\n- 物料、文件夹和作品卡片统一封面与卡片高度，名称下方不再留大块空白；收藏按钮不再挤压标题。\n- 清洗状态与使用状态右移，与收藏爱心右侧对齐。\n- 检查更新优先使用官网清单，失败时自动改用备用地址；稳定版和测试版分开检查。\n\n测试重点：设置中的图片保存（切换、整理已有照片、停止）、备份与恢复后的照片、手作库与作品列表的卡片排版，以及设置 → 检查更新。升级不会清除本机业务数据；建议升级前保留完整备份。",
+  "published_at": "2026-12-05T08:56:12Z"
 }
