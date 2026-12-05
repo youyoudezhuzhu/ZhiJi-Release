@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.3a2",
-  "version_code": 54,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.3a2/ZhiJi-v1.2.3a2-original-signed.apk",
+  "version_name": "1.2.5a1",
+  "version_code": 56,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.5a1/ZhiJi-v1.2.5a1-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "8bbb2faf5dc89b876e7dd4ea02249274a45d672f54964c16b05ad1b8a18c93e0",
+  "sha256": "a8d8021c46b6f4f3cdb775ec23e40b50a57f344ae155f22c8c597b04593edf5c",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "84e4cc384519b2d625888095f979e7c8f9435e1a",
-  "notes": "- 使用记录新增「全部使用」，超量标红，微小尾差自动计入成本。\n- 新选照片默认尝试无损压缩。\n- 优化尺寸快捷输入、卡片展示、编号搜索和双击回顶。",
-  "published_at": "2026-12-04T04:25:31Z"
+  "source_commit": "582af784233470998c181e9f7533df868ec54105",
+  "notes": "- 统一布料、物品和纸样卡片布局，属性可横滑，并可在设置里拖动排序。\n- 布料清洗状态改为长按切换，应用内提示气泡位置统一。\n- 作品金额卡去掉双向箭头，并记住上次显示的是累计金额还是单件金额。",
+  "published_at": "2026-12-05T03:15:28Z"
 }
