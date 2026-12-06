@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.6a4",
-  "version_code": 62,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6a4/ZhiJi-v1.2.6a4-original-signed.apk",
+  "version_name": "1.2.6a5",
+  "version_code": 63,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6a5/ZhiJi-v1.2.6a5-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "92e05475d808498ef10ef7248215c49f2123b88a3a80369bf1567aebd9fd6af4",
+  "sha256": "bc468bec8bbcf127228ec6c0f005f5e4ec7b0c7b0c7c7fd82c36e0ea4de79cec",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "fdda2a6e9f2de0621841895ded9c9b5240c662e5",
-  "notes": "- 物料卡片细节优化：收藏按钮移至封面右下角内弧并增加深浅背景对比度保护，释放右侧文字区宽度；收窄属性分隔符；统一标题外其余字体样式（余量保持绿色）；清洗与使用状态右移靠齐边缘，状态角标采用与卡片外圆角同心的圆角。\n- 卡片展示内容升级：将「库存用量」拆分为「总量」「用量」「余量」三项，布料/物品/纸样均可自由开关；「固定位置」支持长按双横线拖动排序。\n- 标签编辑优化：新增标签、店铺、平台、材质或厚度后自动选中；已选标签气泡更紧凑，常规 3 字标签一行可显示约 3 个。\n- 设置页整理：「布料计价方式」与「图片保存」统一为左侧图标 + 标题 + 等宽控件排版（无损/有损与「执行」同行），精简冗余说明文字。",
-  "published_at": "2026-12-06T08:53:46Z"
+  "source_commit": "a79c4fbbdfaf347217f95c2bd6b5d6f8d2ad8d0d",
+  "notes": "- 物料卡片封面收藏角标优化：移除圆形白底，改为无底板悬浮心形，未收藏保持内部镂空并带柔和轮廓阴影与亮白描边，已收藏带极细亮边保护，在深浅封面图上均清晰自然。\n- 设置页排版进一步统一：「布料计价方式」与「图片保存」改为嵌入式紧凑胶囊，与「布料清洗」等设置项保持一致的单行高度与左右对齐结构；「图片保存」下方精简为仅显示图片占用空间。",
+  "published_at": "2026-12-06T09:28:35Z"
 }
