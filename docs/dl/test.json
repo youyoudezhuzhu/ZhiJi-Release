@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.6a1",
-  "version_code": 59,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6a1/ZhiJi-v1.2.6a1-original-signed.apk",
+  "version_name": "1.2.6a2",
+  "version_code": 60,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6a2/ZhiJi-v1.2.6a2-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "10dab7e9f5b8092f1a02b785b067296ba8f1dffc59bbad1555f8157439e02d04",
+  "sha256": "538a33ba39a3cea35d7db7299bb4c7b8ba21a926d1833c24539df0524719ea8c",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "110892bea4c3fb6378f97e172ce1f8e602afc87b",
-  "notes": "## 本次更新\n\n- 图片保存设置更清楚：切换「图片无损备份 / 图片有损备份」只改变保存方式，统一按「执行」后才开始整理已有图片；有损压缩在执行时再确认。\n- 图片整理与备份改为并行处理，备份 ZIP 使用更快的压缩档，减少等待时间。\n- 设置页新增应用占用拆分，可查看照片、纹理与缩略图、恢复快照、反馈附件、缓存和安装包各占多少；整理完成后显示压缩、未变化、失败张数与节省空间。\n- 未改变业务数据、备份格式、包名和签名。\n\n这是测试版，建议升级前先做一次完整备份。",
-  "published_at": "2026-12-05T13:29:48Z"
+  "source_commit": "52731a59039b734ad8cfda2c8cebf8b9d1dee6d1",
+  "notes": "- 图片保存只保留无损、有损两档，点「执行」才整理已有图片。\n- 优化有损压缩速度，新图、已有图片和备份使用同一套有损参数，已做过有损压缩的图片直接沿用。",
+  "published_at": "2026-12-06T03:22:54Z"
 }
