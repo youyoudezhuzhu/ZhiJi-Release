@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.6a3",
-  "version_code": 61,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6a3/ZhiJi-v1.2.6a3-original-signed.apk",
+  "version_name": "1.2.6a4",
+  "version_code": 62,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6a4/ZhiJi-v1.2.6a4-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "78c717bfa73ae078a5c35290624c30ab257e4e0d4de8f7b9f384201afde7e1fa",
+  "sha256": "92e05475d808498ef10ef7248215c49f2123b88a3a80369bf1567aebd9fd6af4",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "b028ea7a1d0ee820d1ea44611e0448b426bc9b82",
-  "notes": "- 提升图片有损压缩率：参考微信/Luban 比例自适应策略，常规照片长边收敛至 1440px 并配合目标体积二次压降，在保持布料纹理清晰的前提下显著减小体积；长截图与全景图自动保留短边可读性。\n- 大幅提升图片压缩速度：优化 libwebp 原生编码参数与 YUV 直导路径，API 28+ 统一使用系统 ImageDecoder 一步解码缩放，内存内直接写入防重复压缩标记，并按设备核心数与可用内存自适应调度至最多 8 路并发。\n- 提升无损压缩、备份与恢复速度：多协程复用无损编解码服务连接，备份导出直接从原图压缩写入目标，无损校验与媒体恢复改为多线程并行。\n- 延续防二次压缩机制：已带「有损」标记的图片不会被重复有损压缩，避免画质反复劣化。\n- 支持后台前台服务运行图片整理、备份与恢复预检，并在通知栏显示进度。",
-  "published_at": "2026-12-06T07:43:21Z"
+  "source_commit": "fdda2a6e9f2de0621841895ded9c9b5240c662e5",
+  "notes": "- 物料卡片细节优化：收藏按钮移至封面右下角内弧并增加深浅背景对比度保护，释放右侧文字区宽度；收窄属性分隔符；统一标题外其余字体样式（余量保持绿色）；清洗与使用状态右移靠齐边缘，状态角标采用与卡片外圆角同心的圆角。\n- 卡片展示内容升级：将「库存用量」拆分为「总量」「用量」「余量」三项，布料/物品/纸样均可自由开关；「固定位置」支持长按双横线拖动排序。\n- 标签编辑优化：新增标签、店铺、平台、材质或厚度后自动选中；已选标签气泡更紧凑，常规 3 字标签一行可显示约 3 个。\n- 设置页整理：「布料计价方式」与「图片保存」统一为左侧图标 + 标题 + 等宽控件排版（无损/有损与「执行」同行），精简冗余说明文字。",
+  "published_at": "2026-12-06T08:53:46Z"
 }
