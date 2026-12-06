@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.6a2",
-  "version_code": 60,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6a2/ZhiJi-v1.2.6a2-original-signed.apk",
+  "version_name": "1.2.6a3",
+  "version_code": 61,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6a3/ZhiJi-v1.2.6a3-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "538a33ba39a3cea35d7db7299bb4c7b8ba21a926d1833c24539df0524719ea8c",
+  "sha256": "78c717bfa73ae078a5c35290624c30ab257e4e0d4de8f7b9f384201afde7e1fa",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "52731a59039b734ad8cfda2c8cebf8b9d1dee6d1",
-  "notes": "- 图片保存只保留无损、有损两档，点「执行」才整理已有图片。\n- 优化有损压缩速度，新图、已有图片和备份使用同一套有损参数，已做过有损压缩的图片直接沿用。",
-  "published_at": "2026-12-06T03:22:54Z"
+  "source_commit": "b028ea7a1d0ee820d1ea44611e0448b426bc9b82",
+  "notes": "- 提升图片有损压缩率：参考微信/Luban 比例自适应策略，常规照片长边收敛至 1440px 并配合目标体积二次压降，在保持布料纹理清晰的前提下显著减小体积；长截图与全景图自动保留短边可读性。\n- 大幅提升图片压缩速度：优化 libwebp 原生编码参数与 YUV 直导路径，API 28+ 统一使用系统 ImageDecoder 一步解码缩放，内存内直接写入防重复压缩标记，并按设备核心数与可用内存自适应调度至最多 8 路并发。\n- 提升无损压缩、备份与恢复速度：多协程复用无损编解码服务连接，备份导出直接从原图压缩写入目标，无损校验与媒体恢复改为多线程并行。\n- 延续防二次压缩机制：已带「有损」标记的图片不会被重复有损压缩，避免画质反复劣化。\n- 支持后台前台服务运行图片整理、备份与恢复预检，并在通知栏显示进度。",
+  "published_at": "2026-12-06T07:43:21Z"
 }
