@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.6b3",
-  "version_code": 70,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6b3/ZhiJi-v1.2.6b3-original-signed.apk",
+  "version_name": "1.2.6b4",
+  "version_code": 71,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6b4/ZhiJi-v1.2.6b4-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "fb528feac4c9ddb3dc27a6660d0e823092b336a7f3c1b679cdb57ef26969a5a2",
+  "sha256": "3a80ba2a4cf43110a2cbaf2932914fa64f548de8906e5ecd84d4114ac80e2e5c",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "0979a549c6459f4bf68a5496b59a772d8d2fdff9",
-  "notes": "## 1.2.6b3 测试版更新\n\n- **#22 裁剪页框恒定原则返修**：\n  - 捏合缩小或拖动图片松手吸附时，裁剪框全程固定不动，仅图片平滑吸附贴边；\n  - 旋转刻度盘与 90° 快速旋转时消除裁剪框 1 帧错位与轻微转动抖动，框角度与位置全程恒定；\n  - 拖框边/角松手后仍保留贴边自动放大，已通过验收项全部保持不变。\n- **后台无损压缩与本机重复图片去重**：\n  - 修复切后台后无损压缩隔离进程断开即永久跳过剩余图片的问题，改为 `BIND_IMPORTANT` 保活与自动重连；\n  - 准确区分编码服务失败、非 JPEG（如 HEIC/PNG）未变化与真正压缩后未变小；\n  - 图片整理新增按 SHA-256 精确合并本机重复图片（先原子重定向全部记录引用再删除冗余副本）。\n- **后台任务通知与 Android 16+ 实况消息**：\n  - 修复高速压缩时状态栏通知进度被连续取消、长期不刷新的问题；\n  - 默认适配 Android 16+ 实况通知（`ProgressStyle` + 进度百分比胶囊），系统允许时以实况消息展示，否则自动退化为普通进度通知。",
-  "published_at": "2026-12-08T11:38:19Z"
+  "source_commit": "ff7d134440568a0f3029cd0246d778190ffc328c",
+  "notes": "## 1.2.6b4 测试版更新\n\n- **后台无损压缩稳定运行**：\n  - 将无损 JPEG 编码桥（`packJPG`）改为随前台服务 `StorageTaskService` 同进程直接执行，去掉易被 ColorOS 等系统在后台冻结的独立 `isolatedProcess`，并补充 `PARTIAL_WAKE_LOCK` 保活，彻底解决切后台压缩卡住问题。\n- **后台进度通知与 Android 16+ 实况消息优化**：\n  - 去掉导航/配送风格的 `ProgressStyle`，改为标准横向进度条 + 百分比实况胶囊；\n  - 通知大图标升级为完整彩色织记应用图标并配置品牌色。",
+  "published_at": "2026-12-08T12:51:16Z"
 }
