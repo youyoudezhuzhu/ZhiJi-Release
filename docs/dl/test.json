@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.6b2",
-  "version_code": 69,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6b2/ZhiJi-v1.2.6b2-original-signed.apk",
+  "version_name": "1.2.6b3",
+  "version_code": 70,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6b3/ZhiJi-v1.2.6b3-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "954ed406cde2c163f23a539a702ab8e9c1f6b354aa48089778ab54488c4dbd9e",
+  "sha256": "fb528feac4c9ddb3dc27a6660d0e823092b336a7f3c1b679cdb57ef26969a5a2",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "90cb7d148756544941864000cdfa2b4c231c1269",
-  "notes": "- 修复预见式侧滑返回在高分屏截屏延迟与编辑页提交交接下的失效/回弹问题，恢复各层级侧滑跟手预览\n- 优化底栏悬浮菜单在键盘弹出/收起时的下沉与上弹动画节奏，与切换二级页面保持一致\n- 调整裁剪页微调旋转刻度尺范围为 -45° ~ 45°（快速旋转 90° 时微调刻度条不再跟随变化）\n- 优化裁剪页双指捏合缩放手感：图片贴边时允许手势过程中临时小于裁剪框，松手后自动贴边吸附\n- 修正作品星图拖动手感：拖动中恢复严格 1:1 跟手位移映射，松手后惯性快速衰减、滚动更短更可控",
-  "published_at": "2026-12-08T01:34:59Z"
+  "source_commit": "0979a549c6459f4bf68a5496b59a772d8d2fdff9",
+  "notes": "## 1.2.6b3 测试版更新\n\n- **#22 裁剪页框恒定原则返修**：\n  - 捏合缩小或拖动图片松手吸附时，裁剪框全程固定不动，仅图片平滑吸附贴边；\n  - 旋转刻度盘与 90° 快速旋转时消除裁剪框 1 帧错位与轻微转动抖动，框角度与位置全程恒定；\n  - 拖框边/角松手后仍保留贴边自动放大，已通过验收项全部保持不变。\n- **后台无损压缩与本机重复图片去重**：\n  - 修复切后台后无损压缩隔离进程断开即永久跳过剩余图片的问题，改为 `BIND_IMPORTANT` 保活与自动重连；\n  - 准确区分编码服务失败、非 JPEG（如 HEIC/PNG）未变化与真正压缩后未变小；\n  - 图片整理新增按 SHA-256 精确合并本机重复图片（先原子重定向全部记录引用再删除冗余副本）。\n- **后台任务通知与 Android 16+ 实况消息**：\n  - 修复高速压缩时状态栏通知进度被连续取消、长期不刷新的问题；\n  - 默认适配 Android 16+ 实况通知（`ProgressStyle` + 进度百分比胶囊），系统允许时以实况消息展示，否则自动退化为普通进度通知。",
+  "published_at": "2026-12-08T11:38:19Z"
 }
