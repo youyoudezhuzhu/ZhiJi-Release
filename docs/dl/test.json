@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.6b1",
-  "version_code": 68,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6b1/ZhiJi-v1.2.6b1-original-signed.apk",
+  "version_name": "1.2.6b2",
+  "version_code": 69,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6b2/ZhiJi-v1.2.6b2-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "18b3ab724ffb6e65932d04abdbc9e368e62223ecfe9fa6e46b73bdeb6f3a9c78",
+  "sha256": "954ed406cde2c163f23a539a702ab8e9c1f6b354aa48089778ab54488c4dbd9e",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "78717b55ba48986a47cbc407a480c2f87d581a57",
-  "notes": "### 本次测试版更新\n\n**裁剪与返回**\n\n- 图片裁剪页重做：裁剪框始终为长方形（默认方形），旋转不再闪动，刻度尺支持 ±180°，小窗口下裁剪框更稳定，贴边自动放大保留。\n- 修复侧滑返回没有跟手预览的问题；取消侧滑会平滑回弹。\n\n**其他修复**\n\n- 新建记录可以不带封面保存，列表显示对应类型图标。\n- 外观设置中的纹理卡片不再被裁切，玻璃效果开关改为与其他设置行一致的样式。\n- 星图拖动更轻快。\n- 作品详情的完成状态卡片与其他详情页风格一致。\n- 键盘弹出或收起时，底部导航的下沉与上弹更自然。",
-  "published_at": "2026-12-07T23:36:00Z"
+  "source_commit": "90cb7d148756544941864000cdfa2b4c231c1269",
+  "notes": "- 修复预见式侧滑返回在高分屏截屏延迟与编辑页提交交接下的失效/回弹问题，恢复各层级侧滑跟手预览\n- 优化底栏悬浮菜单在键盘弹出/收起时的下沉与上弹动画节奏，与切换二级页面保持一致\n- 调整裁剪页微调旋转刻度尺范围为 -45° ~ 45°（快速旋转 90° 时微调刻度条不再跟随变化）\n- 优化裁剪页双指捏合缩放手感：图片贴边时允许手势过程中临时小于裁剪框，松手后自动贴边吸附\n- 修正作品星图拖动手感：拖动中恢复严格 1:1 跟手位移映射，松手后惯性快速衰减、滚动更短更可控",
+  "published_at": "2026-12-08T01:34:59Z"
 }
