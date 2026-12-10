@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.6b4",
-  "version_code": 71,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6b4/ZhiJi-v1.2.6b4-original-signed.apk",
+  "version_name": "1.2.6b5",
+  "version_code": 72,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6b5/ZhiJi-v1.2.6b5-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "3a80ba2a4cf43110a2cbaf2932914fa64f548de8906e5ecd84d4114ac80e2e5c",
+  "sha256": "232dc521216d583f9923707af75d735417404af28c09d5745648989808176e55",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "ff7d134440568a0f3029cd0246d778190ffc328c",
-  "notes": "## 1.2.6b4 测试版更新\n\n- **后台无损压缩稳定运行**：\n  - 将无损 JPEG 编码桥（`packJPG`）改为随前台服务 `StorageTaskService` 同进程直接执行，去掉易被 ColorOS 等系统在后台冻结的独立 `isolatedProcess`，并补充 `PARTIAL_WAKE_LOCK` 保活，彻底解决切后台压缩卡住问题。\n- **后台进度通知与 Android 16+ 实况消息优化**：\n  - 去掉导航/配送风格的 `ProgressStyle`，改为标准横向进度条 + 百分比实况胶囊；\n  - 通知大图标升级为完整彩色织记应用图标并配置品牌色。",
-  "published_at": "2026-12-08T12:51:16Z"
+  "source_commit": "fbbb4fb0822090c68d315337e5b1c63f29930122",
+  "notes": "## 1.2.6b5 测试版更新\n\n- **裁剪页旋转区**：角度刻度尺移到读数上方，拖动微调时不再贴近系统手势横条，底部保留区只显示角度读数；微调、磁吸、快速旋转 90° 行为不变。\n- **作品星图缩略图**：放大到同屏可见星星不超过 50 颗时，所有可见星星的缩略图自动批量显示，无需逐个点击；全局视图仍显示颜色点。缩略图按显示尺寸降采样、后台限流解码，并做内存缓存与回收，减少卡顿与重复解码。",
+  "published_at": "2026-12-10T03:17:23Z"
 }
