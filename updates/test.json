@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.6b5",
-  "version_code": 72,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.6b5/ZhiJi-v1.2.6b5-original-signed.apk",
+  "version_name": "1.2.7a1",
+  "version_code": 74,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.7a1/ZhiJi-v1.2.7a1-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "232dc521216d583f9923707af75d735417404af28c09d5745648989808176e55",
+  "sha256": "5d3d1d1a202e6b4b448da537b03b58da0629e637577cb2b762ee65497619ca7d",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "fbbb4fb0822090c68d315337e5b1c63f29930122",
-  "notes": "## 1.2.6b5 测试版更新\n\n- **裁剪页旋转区**：角度刻度尺移到读数上方，拖动微调时不再贴近系统手势横条，底部保留区只显示角度读数；微调、磁吸、快速旋转 90° 行为不变。\n- **作品星图缩略图**：放大到同屏可见星星不超过 50 颗时，所有可见星星的缩略图自动批量显示，无需逐个点击；全局视图仍显示颜色点。缩略图按显示尺寸降采样、后台限流解码，并做内存缓存与回收，减少卡顿与重复解码。",
-  "published_at": "2026-12-10T03:17:23Z"
+  "source_commit": "e186cb99073cf2954af4d50073415f58cb605587",
+  "notes": "# 织记测试版更新说明\n\n- 拼布设计新增 7 款模板：苔绿九宫、下午茶、红房子、热气球、小帆船、向日葵、彩虹云朵。\n- 新建模板支持先选布实时预览；编辑时单击选中、双击换布、花纹 1:1 拖动与缩放、随机换布、随机试色、图层管理。\n- 模板的裁片位置与图层顺序已固定，只调整布料与花纹，避免误拖动。\n- 自由拼布新增图案件与空画布提示，可组合、解除组合。\n- 电脑工作台目前为占位入口，暂未开放。\n\n这是测试版，与稳定版共用版本号序列。升级前建议先做完整备份。",
+  "published_at": "2026-12-12T00:24:57Z"
 }
