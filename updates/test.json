@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.7a2",
-  "version_code": 75,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.7a2/ZhiJi-v1.2.7a2-original-signed.apk",
+  "version_name": "1.2.7a3",
+  "version_code": 76,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.7a3/ZhiJi-v1.2.7a3-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "96b16b8dd60966ace5e40e2b91f59fd0d870e5c323b3f251d4f7dd3a487ab65d",
+  "sha256": "689135ed74f9517097933aa62b0817f66e1caccb49d29d10f36985221c139966",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "bfdeeaa70ce13933362d5395f1884f51ffb153d2",
-  "notes": "- 拼布选布与编辑更顺手，新增 A4 实际尺寸图纸预览和 PDF 导出。\n- 移除贴布锁边虚线，修复花纹拖动、随机换布和自由画布网格。\n- 手作库支持编号排序和正逆切换，汇总长数字单行显示。",
-  "published_at": "2026-12-12T14:12:07Z"
+  "source_commit": "453fc73ed47d5cfa648253786ae83d449fb8707f",
+  "notes": "- 拼布先选布改为六格布局，随机配布按当前类别抽取。\n- 拼布编辑按整幅和单块分工，分段胶囊切换编辑模式，底部面板展开时画布同步让位。\n- 加入拼布页面过渡，重排 A4 图纸预览和 PDF 说明页，并支持导出 PNG。",
+  "published_at": "2026-12-13T04:12:11Z"
 }
