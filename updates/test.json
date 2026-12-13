@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.7a3",
-  "version_code": 76,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.7a3/ZhiJi-v1.2.7a3-original-signed.apk",
+  "version_name": "1.2.7a4",
+  "version_code": 77,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.7a4/ZhiJi-v1.2.7a4-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "689135ed74f9517097933aa62b0817f66e1caccb49d29d10f36985221c139966",
+  "sha256": "c581a2ea73efca8f57e99343e61cd184c6ae247d55712d3a60ab4d8a09b85d57",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "453fc73ed47d5cfa648253786ae83d449fb8707f",
-  "notes": "- 拼布先选布改为六格布局，随机配布按当前类别抽取。\n- 拼布编辑按整幅和单块分工，分段胶囊切换编辑模式，底部面板展开时画布同步让位。\n- 加入拼布页面过渡，重排 A4 图纸预览和 PDF 说明页，并支持导出 PNG。",
-  "published_at": "2026-12-13T04:12:11Z"
+  "source_commit": "e59ae318f3776b7fe4ec5e8a6af7196f4a57728f",
+  "notes": "- 拼布新增模板、元素、文字布片和自建工具。\n- 图纸排版更紧凑，支持画布改尺寸与二维码分享。\n- 电脑工作台支持局域网连接，退出页面即关闭。\n- 调整作品排序和使用概览。",
+  "published_at": "2026-12-13T13:59:12Z"
 }
