@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.8a1",
-  "version_code": 79,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.8a1/ZhiJi-v1.2.8a1-original-signed.apk",
+  "version_name": "1.2.7a5",
+  "version_code": 80,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.7a5/ZhiJi-v1.2.7a5-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "492d6662abdbb9a6a1ad534422e3f0167586fd6f44d3b8c8667b83a1a0066b0e",
+  "sha256": "38045e789e0beefc844f138e4beedb624f0cf292c0625b8b695254da903043c5",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "ff388314da969c9586d3ef3edf29885b3656693d",
-  "notes": "- 拼布定版模板与元素各 16 款，新增从模板开始的自由拼布入口。\n- 调整拼布裁片、文字、图层与换布操作，加入拼布图片分享。\n- 修复截图逐条补全、默认名称、顶部筛选记忆和使用概览对齐。",
-  "published_at": "2026-12-16T08:50:59Z"
+  "source_commit": "7d9b8ba3449469c176fff8679a23d848c6691d9f",
+  "notes": "- 更正测试版版本命名：本版为 `1.2.7a5`，接续当前正式版 `1.2.7`；已安装先前测试版可直接升级。\n- 拼布定版模板与元素各 16 款，新增从模板开始的自由拼布入口。\n- 调整拼布裁片、文字、图层与换布操作，加入拼布图片分享。\n- 修复截图逐条补全、默认名称、顶部筛选记忆和使用概览对齐。",
+  "published_at": "2026-12-16T09:43:36Z"
 }
