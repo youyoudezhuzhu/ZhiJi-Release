@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.7a7",
-  "version_code": 82,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.7a7/ZhiJi-v1.2.7a7-original-signed.apk",
+  "version_name": "1.2.7a8",
+  "version_code": 83,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.7a8/ZhiJi-v1.2.7a8-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "8bf7b7a27681e60e6190aa818a6085f75331891b22cdd6384267d79b29c19821",
+  "sha256": "701de6bcc0d507e45d4ce9f4392f6e9b929b414d00d84adf28cfc33e59214605",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "425820b69131fe58ebd8c391b9226cdb8b7b2b8e",
-  "notes": "- 拼布编辑可点名称改名，未改动直接返回。退出时放弃的修改不再保留为草稿，请及时保存。\n- 自由拼布、自建模板和元素增加预览，分享和删除收进三点菜单。调整坐标读数、图层连续排序和换布返回层级。\n- 整幅配色可以选择布料来源，随机换布逐片显示，优化布料图片加载和 PDF 返回体验。\n- 调整 PDF 图纸预览、精确调整输入框和使用概览三列布局。",
-  "published_at": "2026-12-17T12:00:30Z"
+  "source_commit": "c3a6b0e0b32dfaa5e0325884e6e13aeb6d8ff63e",
+  "notes": "- 拼布编辑继续优化：调整尺寸与操作布局、配色筛选、PDF 工具栏和页面过渡，作品名称与常用操作更顺手。\n- 拼布设计页整合为自由拼布、电脑工作台、新建元素/模板、扫码导入；模板与元素作品可继续编辑，并生成独立副本，不改动原作品。\n- 分享图改用与刺子绣边框融合的版式，可区分作品、模板和元素；扫码导入支持相机与相册，识别后先预览类型、名称和片数，确认再保存，并可继续编辑或分享。\n- 新建拼布会自动补上空缺编号，同时保留已有编号；另修正部分概览、列表和菜单的对齐问题。",
+  "published_at": "2026-12-17T16:12:48Z"
 }
