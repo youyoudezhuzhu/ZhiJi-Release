@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.7a8",
-  "version_code": 83,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.7a8/ZhiJi-v1.2.7a8-original-signed.apk",
+  "version_name": "1.2.7a9",
+  "version_code": 84,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.7a9/ZhiJi-v1.2.7a9-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "701de6bcc0d507e45d4ce9f4392f6e9b929b414d00d84adf28cfc33e59214605",
+  "sha256": "eb9728bcba58707c723ed3471ca57443f3390225153abb45c691a005d6a6a9ff",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "c3a6b0e0b32dfaa5e0325884e6e13aeb6d8ff63e",
-  "notes": "- 拼布编辑继续优化：调整尺寸与操作布局、配色筛选、PDF 工具栏和页面过渡，作品名称与常用操作更顺手。\n- 拼布设计页整合为自由拼布、电脑工作台、新建元素/模板、扫码导入；模板与元素作品可继续编辑，并生成独立副本，不改动原作品。\n- 分享图改用与刺子绣边框融合的版式，可区分作品、模板和元素；扫码导入支持相机与相册，识别后先预览类型、名称和片数，确认再保存，并可继续编辑或分享。\n- 新建拼布会自动补上空缺编号，同时保留已有编号；另修正部分概览、列表和菜单的对齐问题。",
-  "published_at": "2026-12-17T16:12:48Z"
+  "source_commit": "412e0d765b67631ca50bc2f6ef2d5867c1ac3137",
+  "notes": "- 使用概览的三列用量统一字号，布料靠左、物品居中、纸样靠右。\n- 自由拼布的宽高可在一行调节，整幅配色收起后更紧凑。页面恢复横向切换，编辑器菜单上下切换，减少返回时的停顿。\n- 拼布分享图可以直接保存到相册，也可以复制 JSON 发送。\n- 扫码导入支持实时取景、相册选图和 JSON 文本。确认预览后，设计会按类型存入元素、模板或自由拼布。",
+  "published_at": "2026-12-19T02:39:00Z"
 }
