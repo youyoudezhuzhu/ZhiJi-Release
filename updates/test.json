@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "channel": "test",
-  "version_name": "1.2.7a9",
-  "version_code": 84,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.7a9/ZhiJi-v1.2.7a9-original-signed.apk",
+  "version_name": "1.2.7b1",
+  "version_code": 85,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/zhiji-release/releases/download/v1.2.7b1/ZhiJi-v1.2.7b1-original-signed.apk",
   "apk_url_alt": "",
-  "sha256": "eb9728bcba58707c723ed3471ca57443f3390225153abb45c691a005d6a6a9ff",
+  "sha256": "470c866796ad3febcd9130c86e1c7e754977e869fbf74f145a6b25c3e03a5b0a",
   "signer_sha256": "32d3c3d60d76519669941cda0878a560e65d61453f4f59164eaceda30d93015e",
-  "source_commit": "412e0d765b67631ca50bc2f6ef2d5867c1ac3137",
-  "notes": "- 使用概览的三列用量统一字号，布料靠左、物品居中、纸样靠右。\n- 自由拼布的宽高可在一行调节，整幅配色收起后更紧凑。页面恢复横向切换，编辑器菜单上下切换，减少返回时的停顿。\n- 拼布分享图可以直接保存到相册，也可以复制 JSON 发送。\n- 扫码导入支持实时取景、相册选图和 JSON 文本。确认预览后，设计会按类型存入元素、模板或自由拼布。",
-  "published_at": "2026-12-19T02:39:00Z"
+  "source_commit": "ce24b48dda7038e1e263d66a54c218cb1a09a080",
+  "notes": "## 拼布工作台与缝纫体验更新\n\n- 整幅配色和单片换布收纳后的间距统一，展开布局保持原样。\n- 电脑工作台改为后台常驻，熄屏或离开页面后可继续连接，并补充后台权限与耗电说明。\n- 缝纫线改为布片可见交界处的真实针脚，桌面与手机同步，按是否缝线显示“缝布 / 贴布”。\n- 电脑端断连后保留草稿，支持重新配对、恢复回存和版本冲突选择，避免覆盖手机上的更新。",
+  "published_at": "2026-12-20T12:59:18Z"
 }
